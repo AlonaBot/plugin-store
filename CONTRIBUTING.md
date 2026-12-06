@@ -23,7 +23,7 @@ node scripts/check-index.mjs
 git diff --check
 ```
 
-Use a Simplified Chinese commit message. PR titles follow Core's `type/scope: 摘要` convention, for example `docs/index: 更新收录指南`. Complete the PR template with the reason, actual verification and compatibility or risk information. The maintainer reviews and squash-merges the PR after its current checks pass.
+Use `type(scope): 中文摘要` for commit and PR titles, with a Simplified Chinese summary, such as `docs(index): 更新收录指南`. For breaking changes, use `!`, as in `feat(store)!: 调整索引契约`. Complete the PR template with the reason, actual verification and compatibility or risk information. The maintainer reviews and squash-merges the PR after its current checks pass.
 
 CI validates the local index with Node.js and checks repository changes. It reads repository data without downloading or executing listed components. Core performs component installation checks when a user installs a package.
 
