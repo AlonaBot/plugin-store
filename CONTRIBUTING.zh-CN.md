@@ -23,7 +23,7 @@ node scripts/check-index.mjs
 git diff --check
 ```
 
-commit message 使用简体中文。PR 标题遵循 Core 的 `type/scope: 摘要`，例如 `docs/index: 更新收录指南`。按 PR 模板填写原因、实际验证与兼容性或风险；维护者在当前提交检查通过后审查并 squash 合并。
+提交标题和 PR 标题使用 `type(scope): 中文摘要`，例如 `docs(index): 更新收录指南`。有破坏性变更时，在作用域后加 `!`，例如 `feat(store)!: 调整索引契约`。按 PR 模板填写原因、实际验证与兼容性或风险；维护者在当前提交检查通过后审查并 squash 合并。
 
 CI 使用 Node.js 校验本地索引并检查仓库改动，读取仓库数据，不下载或执行被收录的组件。用户安装包时，由 Core 执行组件安装检查。
 
