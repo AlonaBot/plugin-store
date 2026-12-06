@@ -172,7 +172,7 @@ func (c *client) get(ctx context.Context, address, accept string, limit int64) (
 }
 
 func (c *client) entry(ctx context.Context, plugin pluginindex.Plugin) (entry, error) {
-	value := entry{Repo: plugin.Repo, Role: plugin.Role, Tags: plugin.Tags, Assets: []asset{}}
+	value := entry{Repo: plugin.Repo, Role: string(plugin.Role), Tags: plugin.Tags, Assets: []asset{}}
 	if value.Tags == nil {
 		value.Tags = []string{}
 	}
