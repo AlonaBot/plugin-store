@@ -30,6 +30,21 @@
       "repo": "FlanChanXwO/alonabot-plugin-github-cards",
       "role": "plugin",
       "tags": ["GitHub", "链接预览", "订阅通知"]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-rollpig",
+      "role": "plugin",
+      "tags": ["今日小猪", "娱乐", "每日抽签"]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-rss",
+      "role": "plugin",
+      "tags": ["RSS", "Atom", "订阅推送"]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-reread",
+      "role": "plugin",
+      "tags": ["复读", "群聊", "娱乐"]
     }
   ]
 }
