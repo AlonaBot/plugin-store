@@ -25,6 +25,11 @@
       "repo": "FlanChanXwO/alonabot-plugin-setu",
       "role": "plugin",
       "tags": ["色图", "插画", "OneBot11"]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-github-cards",
+      "role": "plugin",
+      "tags": ["GitHub", "链接预览", "订阅通知"]
     }
   ]
 }
