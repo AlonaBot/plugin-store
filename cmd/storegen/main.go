@@ -52,6 +52,7 @@ type store struct {
 }
 
 type entry struct {
+	AdapterID   string   `json:"adapter_id,omitempty"`
 	Repo        string   `json:"repo"`
 	Role        string   `json:"role"`
 	Tags        []string `json:"tags"`
@@ -247,6 +248,7 @@ func (c *client) entry(ctx context.Context, plugin pluginindex.Plugin) (entry, e
 	}
 	// 安装来源用包内声明的规范大小写：Core 会逐字比较。
 	value.Repo = strings.TrimPrefix(m.Source, "github.com/")
+	value.AdapterID = m.AdapterID
 	value.ID, value.Name, value.Description, value.Author = m.ID, m.Name, m.Description, m.Author
 	if icon != nil {
 		mime := map[string]string{".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}[path.Ext(m.Icon)]
