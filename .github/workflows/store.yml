@@ -8,11 +8,11 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: store-snapshot-${{ github.ref }}
@@ -22,8 +22,6 @@ jobs:
   snapshot:
     name: Generate store.json
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -32,24 +30,25 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 26.5.1
       - name: 生成快照
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          go vet ./...
-          go run ./cmd/storegen -out "$RUNNER_TEMP/store/store.json"
+        run: bash scripts/generate.sh
       - name: 发布到 index 分支
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          cd "$RUNNER_TEMP/store"
-          git init -q -b index
+          gh auth setup-git
+          cp -R dist/. previous/
+          cd previous
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add store.json
+          git add .
+          if git diff --cached --quiet; then exit 0; fi
           git commit -q -m "chore(store): 更新商店快照 ${GITHUB_SHA::7}"
-          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" index
-      - name: 刷新 jsDelivr 缓存
-        if: github.event_name != 'pull_request'
-        run: curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@index/store.json"
+          git push origin HEAD:index
+          curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@index/search.json"

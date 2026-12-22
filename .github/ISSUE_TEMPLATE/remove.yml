@@ -1,0 +1,17 @@
+name: 下架组件 / Remove a component
+description: 申请从商店移除组件 / Request delisting
+title: "[Remove] "
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: 仓库 / Repository
+      placeholder: owner/name
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 下架原因 / Reason
+    validations:
+      required: true
