@@ -1,3 +1,4 @@
+# 校验机器人开的收录 PR，并把结果写成提交状态；手动触发的检查不计入 PR 的必需检查。
 name: Listing validation
 on:
   workflow_dispatch:
@@ -85,3 +86,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/generate.sh
+  status:
+    name: Report commit status
+    needs: [index, metadata, snapshot]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          INDEX: ${{ needs.index.result }}
+          METADATA: ${{ needs.metadata.result }}
+          SNAPSHOT: ${{ needs.snapshot.result }}
+        run: |
+          report() {
+            state=failure
+            if [ "$2" = success ]; then state=success; fi
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f context="$1" -f state="$state" -f target_url="$RUN_URL"
+          }
+          report 'Index format' "$INDEX"
+          report 'PR description' "$METADATA"
+          report 'Generate store.json' "$SNAPSHOT"
