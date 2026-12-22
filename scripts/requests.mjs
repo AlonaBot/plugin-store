@@ -4,11 +4,20 @@ import { isDeepStrictEqual } from 'node:util';
 
 const base = 'repos/' + process.env.GITHUB_REPOSITORY;
 const run = (...args) => execFileSync(args[0], args.slice(1), { encoding: 'utf8' });
+// GitHub 偶发的 5xx 会中断整次处理，申请人也收不到提示。读取可以安全重试，写入不重试。
+function gh(args, input) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return execFileSync('gh', args, { input, encoding: 'utf8' });
+    } catch (error) {
+      if (attempt === 3 || input || !/HTTP 5\d\d/.test(error.stderr)) throw error;
+      run('sleep', '5');
+    }
+  }
+}
 function api(path, method = 'GET', body) {
-  const raw = execFileSync('gh', ['api', base + path, '-X', method, ...(body ? ['--input', '-'] : [])], {
-    input: JSON.stringify(body),
-    encoding: 'utf8',
-  });
+  const args = ['api', base + path, '-X', method, ...(body ? ['--input', '-'] : [])];
+  const raw = gh(args, JSON.stringify(body));
   return raw && JSON.parse(raw);
 }
 const bot = 'github-actions[bot]';
@@ -67,7 +76,7 @@ export function parse(body) {
 }
 
 function all(path) {
-  return JSON.parse(run('gh', 'api', '--paginate', '--slurp', base + path)).flat();
+  return JSON.parse(gh(['api', '--paginate', '--slurp', base + path])).flat();
 }
 function report(n, message) {
   const path = '/issues/' + n + '/comments';
