@@ -45,6 +45,11 @@
       "repo": "FlanChanXwO/alonabot-plugin-reread",
       "role": "plugin",
       "tags": ["复读", "群聊", "娱乐"]
+    },
+    {
+      "repo": "OaHaij666/alonabot-plugin-group-activity",
+      "role": "plugin",
+      "tags": ["group", "statistics", "leaderboard"]
     }
   ]
 }
