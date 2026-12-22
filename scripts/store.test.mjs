@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { publish } from './publish.mjs';
-import { parse, change, trusted } from './requests.mjs';
+import { parse, change, trusted, formatError } from './requests.mjs';
 
 test('删除后补位、末页消失、旧版本仍可读取', (t) => {
   const dir = mkdtempSync(tmpdir() + '/catalog-');
@@ -32,13 +32,11 @@ test('按完整仓库名去重和下架', () => {
   assert.throws(() => parse('### 仓库 / Repository\n../p'));
 });
 
-test('仅组织成员免审批，精简表单无需角色与 Release 地址并兼容旧字段', () => {
+test('仅组织成员免审批，精简表单无需角色、Release 与勾选框并兼容旧字段', () => {
   assert.ok(trusted('MEMBER'));
   assert.ok(!trusted('COLLABORATOR'));
   assert.ok(!trusted('CONTRIBUTOR'));
-  const request = parse(
-    '### 仓库 / Repository\nA/p\n### 标签 / Tags\n统计, group\n### 确认 / Confirmations\n- [x] a\n- [x] b\n- [x] c',
-  );
+  const request = parse('### 仓库 / Repository\nA/p\n### 标签 / Tags\n统计, group');
   assert.deepEqual(request, { repo: 'A/p', tags: ['统计', 'group'] });
   assert.deepEqual(change({ plugins: [] }, { ...request, role: 'plugin' }).plugins, [
     { repo: 'A/p', role: 'plugin', tags: ['统计', 'group'] },
@@ -47,6 +45,21 @@ test('仅组织成员免审批，精简表单无需角色与 Release 地址并�
     '### 仓库 / Repository\nA/p\n### 角色 / Role\nadapter\n### 标签 / Tags\n_No response_\n### Release 地址 / Release URL\nhttps://github.com/A/p/releases/tag/v1\n### 确认 / Confirmations\n- [x] a\n- [x] b\n- [x] c',
   );
   assert.deepEqual(legacy, { repo: 'A/p', tags: [] });
+});
+
+test('失败提示格式化为精简双语并隐藏内部命令行', () => {
+  assert.equal(formatError(Error('Already listed')), '组件已收录 / Already listed');
+  assert.equal(
+    formatError(Error('Duplicate component ID: demo')),
+    '组件 ID 冲突（`demo`）/ Duplicate component ID (`demo`)',
+  );
+  assert.equal(
+    formatError({
+      message: 'Command failed: go run ./cmd/storegen -inspect A/p -out review.json',
+      stderr: '2026/12/22 16:45:01 release has no component archive\nexit status 1\n',
+    }),
+    'release has no component archive',
+  );
 });
 
 import { inspect } from './monitor.mjs';

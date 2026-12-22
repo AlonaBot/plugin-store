@@ -14,6 +14,41 @@ function api(path, method = 'GET', body) {
 const bot = 'github-actions[bot]';
 export const trusted = (author) => ['MEMBER', 'OWNER'].includes(author);
 const key = (repo) => repo.toLowerCase();
+const errorMessages = {
+  'Invalid owner/repo': '仓库格式无效，请使用 owner/name / Invalid owner/repo format',
+  'Missing repository': '缺少仓库地址 / Missing repository',
+  'Already listed': '组件已收录 / Already listed',
+  'Not listed': '组件未收录 / Not listed',
+  'Approval expired': '内容或发布已变更，需维护者重新审核 / Request or release changed; re-approval required',
+  'PR changed; review required': '关联 PR 已变更，需维护者人工检查 / Associated PR changed; manual review required',
+  'Issue changed during review': '处理期间申请内容有变更，稍后自动重试 / Issue changed during processing; will retry',
+  'main advanced': '仓库主分支已更新，请稍后重试 / Base branch updated; please retry',
+};
+
+export function formatError(error) {
+  const stderr = typeof error?.stderr === 'string' ? error.stderr : error?.stderr?.toString?.('utf8');
+  if (stderr?.trim()) {
+    // 过滤 go run 的退出码行与 log.Fatal 时间戳，避免向提交者暴露内部命令行。
+    const cleaned = stderr
+      .replaceAll('\r', '')
+      .split('\n')
+      .map((line) => line.replace(/^\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2} /, '').trim())
+      .filter((line) => line && line !== 'exit status 1')
+      .join('\n');
+    if (cleaned) return cleaned;
+  }
+  const message = String(error?.message ?? error ?? '').trim();
+  if (errorMessages[message]) return errorMessages[message];
+  if (message.startsWith('Duplicate component ID: ')) {
+    const id = message.slice('Duplicate component ID: '.length);
+    return `组件 ID 冲突（\`${id}\`）/ Duplicate component ID (\`${id}\`)`;
+  }
+  if (message.startsWith('CI failed: ')) {
+    return `自动校验失败 / CI check failed：${message.slice('CI failed: '.length)}`;
+  }
+  return message;
+}
+
 export function parse(body) {
   const fields = new Map(
     body
@@ -35,7 +70,6 @@ export function parse(body) {
     .split(/[,，]/)
     .map((x) => x.trim())
     .filter((x) => x && x !== '_No response_');
-  if ((body.match(/^- \[x\]/gim) || []).length < 3) throw Error('Confirm all submission requirements');
   return { repo, tags };
 }
 
@@ -66,7 +100,7 @@ export function change(index, request) {
 function review(request, index) {
   if (request.reason) {
     const next = change(index, request);
-    return { next, summary: '下架：' + request.repo };
+    return { next, summary: `下架申请 / Removal request：\`${request.repo}\`` };
   }
   if (index.plugins.some((p) => key(p.repo) === key(request.repo))) throw Error('Already listed');
   run('go', 'run', './cmd/storegen', '-inspect', request.repo, '-out', 'review.json');
@@ -75,14 +109,14 @@ function review(request, index) {
   if (previous.items.some((p) => p.id === item.id && key(p.repo) !== key(item.repo)))
     throw Error('Duplicate component ID: ' + item.id);
   const next = change(index, { repo: item.repo, role: item.role, tags: request.tags });
+  const assets = item.assets.map((a) => `- \`${a.name}\``).join('\n');
+  const count = item.assets.length;
   return {
     next,
     item,
     summary: [
-      '预检通过：' + item.repo,
-      item.id + ' · ' + item.role + ' · ' + item.version,
-      '仓库、重复检查、声明、入口及平台校验通过：',
-      ...item.assets.map((a) => '✅ ' + a.name),
+      `预检通过 / Preflight passed：\`${item.repo}\`（\`${item.id}\` · \`${item.role}\` · \`${item.version}\`）`,
+      `<details>\n<summary>已校验 ${count} 个平台包 / ${count} platform ${count === 1 ? 'archive' : 'archives'} verified</summary>\n\n${assets}\n</details>`,
     ].join('\n\n'),
   };
 }
@@ -148,7 +182,13 @@ function processIssue(issue, request, index, active, existing) {
     return true;
   }
   if (!authorized || active) {
-    report(n, status + (authorized ? '等待队列' : '等待维护者添加 approved 标签'));
+    report(
+      n,
+      status +
+        (authorized
+          ? '已通过审核，等待自动处理 / Approved, queued'
+          : '等待维护者审核 / Pending maintainer review'),
+    );
     return;
   }
   const title = 'feat(index): ' + (request.reason ? '下架' : '收录') + '组件 ' + request.repo;
@@ -188,7 +228,7 @@ function processIssue(issue, request, index, active, existing) {
   });
   api('/git/refs', 'POST', { ref: 'refs/heads/' + branch, sha: commit.sha });
   const pr = api('/pulls', 'POST', { head: branch, base: 'main', title, body });
-  report(n, status + '校验中：#' + pr.number);
+  report(n, status + `处理中 / Processing：#${pr.number}`);
   api('/actions/workflows/listing-ci.yml/dispatches', 'POST', {
     ref: branch,
     inputs: { pr: String(pr.number) },
@@ -217,7 +257,7 @@ function main() {
           body:
             '### 仓库 / Repository\n\n' +
             repo +
-            '\n\n### 下架原因 / Reason\n\n仓库归档、私有或连续三次不可公开访问',
+            '\n\n### 下架原因 / Reason\n\n仓库归档、私有或连续三次不可公开访问 / Repository archived, private, or unreachable 3 times',
         }),
       );
     }
@@ -246,7 +286,7 @@ function main() {
       if (!request) throw Error('Missing repository');
       const id = Boolean(request.reason) + ':' + key(request.repo);
       if (seen.has(id) && issue.user.login !== bot) {
-        report(n, '重复申请，见 #' + seen.get(id));
+        report(n, `重复申请，见 #${seen.get(id)} / Duplicate request, see #${seen.get(id)}`);
         api('/issues/' + n, 'PATCH', { state: 'closed' });
         continue;
       }
@@ -282,7 +322,16 @@ function main() {
         });
         active = false;
       }
-      report(n, '处理失败，请修正后重新检查：\n\n    ' + error.message.replaceAll('\n', '\n    '));
+      const detail = formatError(error);
+      const failure = detail.includes('\n')
+        ? `检查未通过 / Check failed：\n\n    ${detail.replaceAll('\n', '\n    ')}`
+        : `检查未通过 / Check failed：${detail}`;
+      report(
+        n,
+        `${failure}\n\n` +
+          '修改本 Issue 会自动重检；若更新了 Release，请回复 `/recheck`。\n' +
+          'Edit this issue to recheck automatically, or comment `/recheck` after updating the Release.',
+      );
       console.error(error);
       process.exitCode = 1;
     }
