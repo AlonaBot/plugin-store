@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { publish } from './publish.mjs';
-import { parse, change, trusted, formatError } from './requests.mjs';
+import { parse, change, formatError } from './requests.mjs';
 
 test('删除后补位、末页消失、旧版本仍可读取', (t) => {
   const dir = mkdtempSync(tmpdir() + '/catalog-');
@@ -32,10 +32,7 @@ test('按完整仓库名去重和下架', () => {
   assert.throws(() => parse('### 仓库 / Repository\n../p'));
 });
 
-test('仅组织成员免审批，精简表单无需角色、Release 与勾选框并兼容旧字段', () => {
-  assert.ok(trusted('MEMBER'));
-  assert.ok(!trusted('COLLABORATOR'));
-  assert.ok(!trusted('CONTRIBUTOR'));
+test('精简表单无需角色、Release 与勾选框并兼容旧字段', () => {
   const request = parse('### 仓库 / Repository\nA/p\n### 标签 / Tags\n统计, group');
   assert.deepEqual(request, { repo: 'A/p', tags: ['统计', 'group'] });
   assert.deepEqual(change({ plugins: [] }, { ...request, role: 'plugin' }).plugins, [

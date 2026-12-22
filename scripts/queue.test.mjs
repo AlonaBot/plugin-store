@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, cpSync } f
 import { resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
-test('成员下架免审，合并前复核，明确调度快照', (t) => {
+test('通过检查即开 PR，main 前进后刷新，关闭后仅由申请方触发重开', (t) => {
   const cwd = mkdtempSync(tmpdir() + '/queue-');
   t.after(() => rmSync(cwd, { recursive: true }));
   mkdirSync(cwd + '/previous');
@@ -22,51 +22,58 @@ test('成员下架免审，合并前复核，明确调度快照', (t) => {
     `#!/usr/bin/env node
 const fs=require('fs');
 const args=process.argv.slice(2);
-const path=args.find(x=>x.startsWith('repos/'))?.slice('repos/test/store'.length);
+const path=args.find(x=>x.startsWith('repos/')).slice('repos/test/store'.length);
+const method=args.includes('-X')?args[args.indexOf('-X')+1]:'GET';
 const input=args.includes('--input')?JSON.parse(fs.readFileSync(0)):null;
-const state=fs.existsSync('state')?JSON.parse(fs.readFileSync('state')):{};
-const issue={number:1,user:{login:'owner'},author_association:process.env.ROLE,labels:[],node_id:'id',state:'open',body:'### 仓库 / Repository\\nAlice/p\\n### 下架原因 / Reason\\nretired'};
-const head={ref:'listing/1-7',sha:'commit'};
-let out;
-if(args.includes('graphql'))out={data:{node:{lastEditedAt:null}}};
-else if(path.startsWith('/issues?'))out=[[issue]];
-else if(path.startsWith('/pulls?'))out=[state.pr?[{number:2,user:{login:'github-actions[bot]'},head,base:{ref:'main'}}]:[]];
-else if(path.includes('/events?'))out=[[]];
-else if(path.includes('/comments?'))out=[state.comment?[state.comment]:[]];
-else if(path==='/issues/1/comments'||path==='/issues/comments/3')out=state.comment={id:3,user:{login:'github-actions[bot]'},body:input.body};
+const state=JSON.parse(fs.readFileSync('state'));
+const bot={login:'github-actions[bot]'};
+const call=method+' '+path;
+if(method!=='GET')state.calls.push(call);
+let out={};
+if(path.startsWith('/issues?'))out=[state.issueClosed?[]:[{number:1,user:{login:'guest'},body:'### 仓库 / Repository\\nAlice/p\\n### 下架原因 / Reason\\nretired'}]];
+else if(path.startsWith('/pulls?state=open'))out=[state.pr==='open'?[{number:2,user:bot,head:{ref:'listing/1',sha:'commit'}}]:[]];
+else if(path.startsWith('/pulls?state=closed'))out=state.pr==='closed'?[{number:2}]:[];
+else if(path.includes('/comments?'))out=[[]];
 else if(path==='/branches/main')out={commit:{sha:'head'}};
 else if(path==='/git/commits/head')out={tree:{sha:'base'}};
 else if(path==='/git/trees'){state.content=input.tree[0].content;out={sha:'tree'};}
-else if(path==='/git/commits'){state.commit=input;out={sha:'commit'};}
-else if(path==='/git/refs')out={};
-else if(path==='/pulls')out=state.pr={number:2};
-else if(path.endsWith('/dispatches'))out=state.dispatch=path;
-else if(path.includes('/runs?'))out={workflow_runs:[{status:'completed',conclusion:'success'}]};
-else if(path==='/compare/main...commit')out={files:[{filename:'index.json'}],commits:[{commit:state.commit}]};
+else if(path==='/git/commits')out={sha:'commit'};
+else if(path.startsWith('/git/matching-refs/'))out=state.pr?[{ref:'refs/heads/listing/1'}]:[{ref:'refs/heads/listing/12'}];
+else if(call==='POST /pulls'){state.pr='open';out={number:2,head:{ref:input.head}};}
+else if(call==='PATCH /pulls/2')state.pr=input.state;
+else if(path.startsWith('/compare/'))out={behind_by:state.behind,commits:[{author:{login:state.author}}]};
 else if(path.startsWith('/contents/'))out={content:Buffer.from(state.content).toString('base64')};
-else if(path==='/issues/1')out=issue;
-else if(path==='/pulls/2/merge')out=state.result={merged:input.sha==='commit'};
-else throw Error(JSON.stringify(args));
+else if(path.includes('/runs?'))out={workflow_runs:[{}]};
+else if(!/^POST .issues.1.comments$|^(POST|PATCH) .git.refs|dispatches$/.test(call))throw Error(call);
 fs.writeFileSync('state',JSON.stringify(state));console.log(JSON.stringify(out));`,
     { mode: 0o755 },
   );
-  function run(role) {
+  const bot = 'github-actions[bot]';
+  let state = { behind: 0, author: bot };
+  function run(changes, event = {}) {
+    writeFileSync(cwd + '/state', JSON.stringify({ ...state, ...changes, calls: [] }));
+    writeFileSync(cwd + '/event', JSON.stringify(event));
     execFileSync(process.execPath, [resolve('scripts/requests.mjs')], {
       cwd,
       env: {
         PATH: cwd + ':' + process.env.PATH,
         GITHUB_REPOSITORY: 'test/store',
-        ROLE: role,
-        GITHUB_RUN_ID: '7',
+        GITHUB_EVENT_PATH: cwd + '/event',
       },
     });
-    return JSON.parse(readFileSync(cwd + '/state'));
+    state = JSON.parse(readFileSync(cwd + '/state'));
+    return state.calls.filter((c) => !c.includes('/comments'));
   }
-  assert.equal(run('NONE').pr, undefined);
-  const staged = run('MEMBER');
-  assert.equal(staged.dispatch, '/actions/workflows/listing-ci.yml/dispatches');
-  assert.deepEqual(JSON.parse(staged.content).plugins, []);
-  const done = run('MEMBER');
-  assert.equal(done.result.merged, true);
-  assert.equal(done.dispatch, '/actions/workflows/store.yml/dispatches');
+  const dispatch = 'POST /actions/workflows/listing-ci.yml/dispatches';
+  const update = 'PATCH /git/refs/heads/listing/1';
+
+  assert.deepEqual(run({}).slice(-3), ['POST /git/refs', 'POST /pulls', dispatch]);
+  assert.deepEqual(JSON.parse(state.content).plugins, []);
+  assert.deepEqual(run({}), []);
+  assert.deepEqual(run({ behind: 1 }).slice(-2), [update, dispatch]);
+  assert.deepEqual(run({ behind: 1, author: 'owner' }), []);
+
+  assert.deepEqual(run({ pr: 'closed', behind: 0, author: bot }), []);
+  assert.deepEqual(run({}, { issue: { number: 1 } }).slice(-3), [update, 'POST /pulls', dispatch]);
+  assert.deepEqual(run({ issueClosed: true }), ['PATCH /pulls/2']);
 });
