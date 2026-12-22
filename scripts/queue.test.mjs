@@ -16,6 +16,7 @@ test('通过检查即开 PR，main 前进后刷新，关闭后仅由申请方触
     JSON.stringify({ version: 1, plugins: [{ repo: 'Alice/p', role: 'plugin' }] }),
   );
   writeFileSync(cwd + '/previous/health.json', '{}');
+  writeFileSync(cwd + '/sleep', '#!/bin/sh\n', { mode: 0o755 });
   writeFileSync(cwd + '/git', '#!/bin/sh\necho head\n', { mode: 0o755 });
   writeFileSync(
     cwd + '/gh',
@@ -28,6 +29,7 @@ const input=args.includes('--input')?JSON.parse(fs.readFileSync(0)):null;
 const state=JSON.parse(fs.readFileSync('state'));
 const bot={login:'github-actions[bot]'};
 const call=method+' '+path;
+if(state.unavailable-->0){fs.writeFileSync('state',JSON.stringify(state));console.error('gh: unavailable (HTTP 503)');process.exit(1);}
 if(method!=='GET')state.calls.push(call);
 let out={};
 if(path.startsWith('/issues?'))out=[state.issueClosed?[]:[{number:1,user:{login:'guest'},body:'### 仓库 / Repository\\nAlice/p\\n### 下架原因 / Reason\\nretired'}]];
@@ -70,6 +72,8 @@ fs.writeFileSync('state',JSON.stringify(state));console.log(JSON.stringify(out))
   assert.deepEqual(run({}).slice(-3), ['POST /git/refs', 'POST /pulls', dispatch]);
   assert.deepEqual(JSON.parse(state.content).plugins, []);
   assert.deepEqual(run({}), []);
+  assert.deepEqual(run({ unavailable: 2 }), []);
+  assert.throws(() => run({ unavailable: 3 }), /HTTP 503/);
   assert.deepEqual(run({ behind: 1 }).slice(-2), [update, dispatch]);
   assert.deepEqual(run({ behind: 1, author: 'owner' }), []);
 
