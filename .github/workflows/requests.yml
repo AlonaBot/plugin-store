@@ -1,0 +1,40 @@
+name: Component requests
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled]
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+  workflow_run:
+    workflows: [Listing validation, Store snapshot]
+    types: [completed]
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency: component-requests
+jobs:
+  queue:
+    if: (github.event_name != 'issue_comment' || github.event.comment.body == '/recheck') && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.name == 'Listing validation' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 26.5.1
+      - name: 处理收录与下架申请
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          STORE_PREVIOUS: previous/snapshot.json
+        run: |
+          git clone --depth 1 --branch index "https://github.com/$GITHUB_REPOSITORY.git" previous
+          node scripts/requests.mjs

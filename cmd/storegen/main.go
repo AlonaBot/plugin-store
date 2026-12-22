@@ -1,8 +1,6 @@
-// Command storegen 把 index.json 展开为商店直接读取的静态快照 store.json。
+// Command storegen 把 index.json 展开为商店增量更新使用的完整快照 snapshot.json。
 //
-// 每个条目读取最新 Release、下载一个组件归档并按 sha256 校验，只取包内
-// plugin.yaml 与图标，不执行归档内容。单个条目失败记录在 errors 中，
-// 不影响其余条目；全部失败时以非零状态退出，保留上一次发布的快照。
+// 校验变化的发布归档及入口，不执行组件。更新失败时记录错误并保留最近有效版本。
 package main
 
 import (
@@ -11,7 +9,6 @@ import (
 	"compress/gzip"
 	"context"
 	"crypto/sha256"
-	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -22,8 +19,8 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"path"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"time"
 
@@ -43,7 +40,7 @@ const (
 	iconBytes            = 1 << 20
 )
 
-// store 是 store.json 的顶层结构，字段名与 WebUI 商店接口一致。
+// store 是 snapshot.json 的顶层结构，字段名与 WebUI 商店接口一致。
 type store struct {
 	Version     int          `json:"version"`
 	GeneratedAt string       `json:"generated_at"`
@@ -102,7 +99,7 @@ type client struct {
 
 func main() {
 	indexPath := flag.String("index", "index.json", "source index path")
-	out := flag.String("out", "dist/store.json", "output path")
+	out := flag.String("out", "dist/snapshot.json", "output path")
 	flag.Parse()
 	if err := run(context.Background(), *indexPath, *out); err != nil {
 		log.Fatal(err)
@@ -119,18 +116,53 @@ func run(ctx context.Context, indexPath, out string) error {
 		return err
 	}
 	c := &client{http: &http.Client{Timeout: requestTimeout}, token: os.Getenv("GITHUB_TOKEN")}
-	result := store{Version: 1, GeneratedAt: time.Now().UTC().Format(time.RFC3339), Items: []entry{}, Errors: []entryError{}}
+	result := store{Version: 2, GeneratedAt: time.Now().UTC().Format(time.RFC3339), Items: []entry{}, Errors: []entryError{}}
+	previous := map[string]entry{}
+	if file := os.Getenv("STORE_PREVIOUS"); file != "" {
+		data, err := os.ReadFile(file)
+		if err != nil {
+			return err
+		}
+		var snapshot store
+		if err = json.Unmarshal(data, &snapshot); err != nil {
+			return err
+		}
+		if snapshot.Version == 2 {
+			for _, item := range snapshot.Items {
+				previous[strings.ToLower(item.Repo)] = item
+			}
+		}
+	}
+	refresh := map[string]bool{}
+	for _, repo := range strings.Fields(os.Getenv("STORE_REFRESH")) {
+		refresh[repo] = true
+	}
+	ids := map[string]string{}
 	for _, plugin := range index.Plugins {
-		value, err := c.entry(ctx, plugin)
+		old := previous[strings.ToLower(plugin.Repo)]
+		value := old
+		value.Tags = plugin.Tags
+		var err error
+		if old.ID == "" || old.Role != string(plugin.Role) || os.Getenv("STORE_INCREMENTAL") == "" || refresh[strings.ToLower(plugin.Repo)] {
+			value, err = c.entry(ctx, plugin, old)
+		}
 		if err != nil {
 			log.Printf("%s: %v", plugin.Repo, err)
 			result.Errors = append(result.Errors, entryError{Repo: plugin.Repo, Error: err.Error()})
-			continue
+			if old.ID == "" || old.Role != string(plugin.Role) {
+				return err
+			}
+			value = old
+			value.Tags = plugin.Tags
 		}
+		if value.Tags == nil {
+			value.Tags = []string{}
+		}
+		if prior, ok := ids[value.ID]; ok {
+			return fmt.Errorf("duplicate id %s: %s and %s", value.ID, prior, value.Repo)
+		}
+		ids[value.ID] = value.Repo
 		result.Items = append(result.Items, value)
-	}
-	if len(result.Items) == 0 && len(index.Plugins) > 0 {
-		return errors.New("every index entry failed; keeping the previous snapshot")
 	}
 	encoded, err := json.MarshalIndent(result, "", "  ")
 	if err != nil {
@@ -172,7 +204,7 @@ func (c *client) get(ctx context.Context, address, accept string, limit int64) (
 	return raw, nil
 }
 
-func (c *client) entry(ctx context.Context, plugin pluginindex.Plugin) (entry, error) {
+func (c *client) entry(ctx context.Context, plugin pluginindex.Plugin, old entry) (entry, error) {
 	value := entry{Repo: plugin.Repo, Role: string(plugin.Role), Tags: plugin.Tags, Assets: []asset{}}
 	if value.Tags == nil {
 		value.Tags = []string{}
@@ -196,7 +228,7 @@ func (c *client) entry(ctx context.Context, plugin pluginindex.Plugin) (entry, e
 	value.Version, value.ReleaseURL, value.PublishedAt = version, publication.URL, publication.PublishedAt
 
 	// 2. 收集组件归档：名称必须是 <id>-<version>-<platform>.tar.gz，地址指向本仓库本标签。
-	var first *asset
+
 	for _, a := range publication.Assets {
 		platform, ok := archivePlatform(a.Name, version)
 		if !ok {
@@ -211,50 +243,77 @@ func (c *client) entry(ctx context.Context, plugin pluginindex.Plugin) (entry, e
 			return value, fmt.Errorf("asset %s has no sha256 digest", a.Name)
 		}
 		value.Assets = append(value.Assets, asset{Name: a.Name, OS: platform.OS, Arch: platform.Arch, URL: a.URL, Size: a.Size, SHA256: digest})
-		if first == nil || platform.OS == "any" {
-			first = &value.Assets[len(value.Assets)-1]
-		}
 	}
-	if first == nil {
+	if len(value.Assets) == 0 {
 		return value, errors.New("release has no component archive")
 	}
 
-	// 3. 下载一个归档，按 sha256 与大小校验后读取声明与图标。
-	archive, err := c.get(ctx, first.URL, "application/octet-stream", archiveBytes)
-	if err != nil {
-		return value, err
-	}
-	sum := sha256.Sum256(archive)
-	if int64(len(archive)) != first.Size || hex.EncodeToString(sum[:]) != first.SHA256 {
-		return value, fmt.Errorf("asset %s does not match its size or sha256", first.Name)
-	}
-	declaration, icon, err := readManifest(archive)
-	if err != nil {
-		return value, fmt.Errorf("%s: %w", first.Name, err)
-	}
-	m := declaration.Manifest
-	switch {
-	case m.Role != plugin.Role:
-		return value, fmt.Errorf("package role %q does not match the index entry %q", m.Role, plugin.Role)
-	case m.Version != version:
-		return value, errors.New("package version does not match the release tag")
-	case !strings.EqualFold(m.Source, "github.com/"+plugin.Repo):
-		return value, fmt.Errorf("package source %q does not match repository %s", m.Source, plugin.Repo)
-	}
-	for _, a := range value.Assets {
-		if !strings.HasPrefix(a.Name, m.ID+"-"+m.Version+"-") {
-			return value, fmt.Errorf("archive %s does not match package id %s", a.Name, m.ID)
+	if old.Role == value.Role && old.Version == version && reflect.DeepEqual(old.Assets, value.Assets) {
+		old.Tags = value.Tags
+		value = old
+	} else {
+		for _, pkg := range value.Assets {
+			archive, err := c.get(ctx, pkg.URL, "application/octet-stream", archiveBytes)
+			if err != nil {
+				return value, err
+			}
+			sum := sha256.Sum256(archive)
+			if int64(len(archive)) != pkg.Size || hex.EncodeToString(sum[:]) != pkg.SHA256 {
+				return value, fmt.Errorf("asset %s does not match its size or sha256", pkg.Name)
+			}
+			declaration, icon, err := readManifest(archive)
+			if err != nil {
+				return value, fmt.Errorf("%s: %w", pkg.Name, err)
+			}
+			m := declaration.Manifest
+			if m.OS != pkg.OS || m.Arch != pkg.Arch {
+				return value, fmt.Errorf("platform mismatch: %s", pkg.Name)
+			}
+			if m.Assets != "" {
+				html, err := archiveFile(archive, m.Assets+"/index.html", archiveFileBytes)
+				if err != nil {
+					return value, err
+				}
+				if len(html) == 0 {
+					return value, fmt.Errorf("missing WebUI index in %s", pkg.Name)
+				}
+			}
+			if m.Entrypoint != "" {
+				body, err := archiveFile(archive, m.Entrypoint, archiveFileBytes)
+				if err != nil {
+					return value, err
+				}
+				if len(body) == 0 {
+					return value, fmt.Errorf("missing entrypoint %s in %s", m.Entrypoint, pkg.Name)
+				}
+			}
+			if value.ID != "" && value.ID != m.ID {
+				return value, errors.New("inconsistent component IDs")
+			}
+			if old.ID != "" && old.ID != m.ID {
+				return value, fmt.Errorf("component id changed from %s to %s", old.ID, m.ID)
+			}
+			switch {
+			case m.Role != plugin.Role:
+				return value, fmt.Errorf("package role %q does not match the index entry %q", m.Role, plugin.Role)
+			case m.Version != version:
+				return value, errors.New("package version does not match the release tag")
+			case !strings.EqualFold(m.Source, "github.com/"+plugin.Repo):
+				return value, fmt.Errorf("package source %q does not match repository %s", m.Source, plugin.Repo)
+			}
+			if !strings.HasPrefix(pkg.Name, m.ID+"-"+m.Version+"-") {
+				return value, fmt.Errorf("archive %s does not match package id %s", pkg.Name, m.ID)
+			}
+			// 安装来源用包内声明的规范大小写：Core 会逐字比较。
+			value.Repo = strings.TrimPrefix(m.Source, "github.com/")
+			value.AdapterID = m.AdapterID
+			value.ID, value.Name, value.Description, value.Author = m.ID, m.Name, m.Description, m.Author
+			if icon != nil {
+				value.IconURL = "https://raw.githubusercontent.com/" + value.Repo + "/" + publication.Tag + "/" + m.Icon
+			}
 		}
-	}
-	// 安装来源用包内声明的规范大小写：Core 会逐字比较。
-	value.Repo = strings.TrimPrefix(m.Source, "github.com/")
-	value.AdapterID = m.AdapterID
-	value.ID, value.Name, value.Description, value.Author = m.ID, m.Name, m.Description, m.Author
-	if icon != nil {
-		mime := map[string]string{".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}[path.Ext(m.Icon)]
-		value.IconURL = "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(icon)
-	}
 
+	}
 	// 4. 星数只用于排序展示。
 	raw, err = c.get(ctx, "https://api.github.com/repos/"+plugin.Repo, "application/vnd.github+json", metadataBytes)
 	if err != nil {
