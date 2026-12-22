@@ -7,7 +7,7 @@ Follow the [Core contribution guide](https://github.com/AlonaBot/AlonaBot/blob/m
 ## Request a listing
 
 1. Publish a GitHub Release in a publicly accessible component repository. Provide platform archives containing the component's `plugin.yaml` declaration and required resources.
-2. Complete the [submission form](.github/ISSUE_TEMPLATE/submit-plugin.yml) with the repository, role, optional tags and Release URL. The WebUI publish dialog can prefill these fields.
+2. Complete the [submission form](.github/ISSUE_TEMPLATE/submit-plugin.yml) with the repository and optional tags; preflight automatically reads the latest Release and component role from `plugin.yaml` in the release archives. The WebUI and docs store publish dialogs can prefill these fields.
 3. Review the preflight comment. Edit your request or comment `/recheck` after fixing the release.
 
 Reviewers check that the repository and Release are accessible, the archive declaration matches the repository and role, and the entry is useful and unique. Use relevant search tags. Review the component's source and documentation before listing it.

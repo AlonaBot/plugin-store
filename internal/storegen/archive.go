@@ -67,12 +67,15 @@ func (c *client) verifyPackages(ctx context.Context, plugin pluginindex.Plugin, 
 			return value, fmt.Errorf("component id changed from %s to %s", oldID, m.ID)
 		}
 		switch {
-		case m.Role != plugin.Role:
-			return value, fmt.Errorf("package role %q does not match the index entry %q", m.Role, plugin.Role)
+		case value.Role != "" && string(m.Role) != value.Role:
+			return value, fmt.Errorf("package role %q does not match expected role %q", m.Role, value.Role)
 		case m.Version != value.Version:
 			return value, errors.New("package version does not match the release tag")
 		case !strings.EqualFold(m.Source, "github.com/"+plugin.Repo):
 			return value, fmt.Errorf("package source %q does not match repository %s", m.Source, plugin.Repo)
+		}
+		if value.Role == "" {
+			value.Role = string(m.Role)
 		}
 		if !strings.HasPrefix(pkg.Name, m.ID+"-"+m.Version+"-") {
 			return value, fmt.Errorf("archive %s does not match package id %s", pkg.Name, m.ID)

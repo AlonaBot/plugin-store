@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 
 const base = 'repos/' + process.env.GITHUB_REPOSITORY;
@@ -31,17 +31,12 @@ export function parse(body) {
     throw Error('Invalid owner/repo');
   const reason = fields.get('下架原因 / Reason');
   if (reason) return { repo, reason };
-  const role = fields.get('角色 / Role');
-  if (!['plugin', 'adapter', 'agent', 'webui'].includes(role)) throw Error('Invalid role');
   const tags = (fields.get('标签 / Tags') || '')
     .split(/[,，]/)
     .map((x) => x.trim())
     .filter((x) => x && x !== '_No response_');
-  const release = fields.get('Release 地址 / Release URL');
-  if (!release?.toLowerCase().startsWith('https://github.com/' + key(repo) + '/releases/tag/'))
-    throw Error('Invalid release URL');
   if ((body.match(/^- \[x\]/gim) || []).length < 3) throw Error('Confirm all submission requirements');
-  return { repo, role, tags, release };
+  return { repo, tags };
 }
 
 function all(path) {
@@ -69,14 +64,17 @@ export function change(index, request) {
 }
 
 function review(request, index) {
-  const next = change(index, request);
-  if (request.reason) return { next, summary: '下架：' + request.repo };
-  writeFileSync('candidate.json', JSON.stringify({ version: 1, plugins: [next.plugins.at(-1)] }));
-  run('go', 'run', './cmd/storegen', '-index', 'candidate.json', '-out', 'review.json');
+  if (request.reason) {
+    const next = change(index, request);
+    return { next, summary: '下架：' + request.repo };
+  }
+  if (index.plugins.some((p) => key(p.repo) === key(request.repo))) throw Error('Already listed');
+  run('go', 'run', './cmd/storegen', '-inspect', request.repo, '-out', 'review.json');
   const [item] = JSON.parse(readFileSync('review.json')).items;
   const previous = JSON.parse(readFileSync(process.env.STORE_PREVIOUS));
   if (previous.items.some((p) => p.id === item.id && key(p.repo) !== key(item.repo)))
     throw Error('Duplicate component ID: ' + item.id);
+  const next = change(index, { repo: item.repo, role: item.role, tags: request.tags });
   return {
     next,
     item,
@@ -111,7 +109,7 @@ function processIssue(issue, request, index, active, existing) {
   const approved = ['admin', 'maintain', 'write'].includes(permission);
   const branch = 'listing/' + n + '-' + process.env.GITHUB_RUN_ID;
   const fingerprint = Buffer.from(
-    JSON.stringify([request, item?.release_url, item?.assets.map((a) => a.sha256)]),
+    JSON.stringify([request, item?.repo, item?.role, item?.release_url, item?.assets.map((a) => a.sha256)]),
   ).toString('base64url');
   const mark = '<!-- approval:' + fingerprint + ' -->';
   const comments = all(path + '/comments?per_page=100');

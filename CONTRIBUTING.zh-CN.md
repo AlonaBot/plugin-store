@@ -7,7 +7,7 @@
 ## 申请收录
 
 1. 在公开可访问的组件仓库发布 GitHub Release，提供含 `plugin.yaml` 声明及必要资源的平台归档。
-2. 填写[收录表单](.github/ISSUE_TEMPLATE/submit-plugin.yml)，提供仓库、角色、可选标签与 Release 地址。WebUI 发布弹窗可预填这些字段。
+2. 填写[收录表单](.github/ISSUE_TEMPLATE/submit-plugin.yml)，提供仓库与可选标签；最新 Release 与组件角色由预检自动从发布归档中的 `plugin.yaml` 读取。WebUI 与文档站商店的发布弹窗可预填这些字段。
 3. 机器人在同一条评论报告预检结果。修改申请后自动重检；修复发布包后可评论 `/recheck`。
 
 审核时确认仓库和 Release 可访问、包内声明与仓库及角色一致、条目有实际用途且没有重复。标签用于检索，审核者在收录前检查组件源码与文档。
