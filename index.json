@@ -2,6 +2,16 @@
   "version": 1,
   "plugins": [
     {
+      "repo": "AlonaBot/alonabot-webui",
+      "role": "webui",
+      "tags": ["WebUI", "管理控制台"]
+    },
+    {
+      "repo": "AlonaBot/alonabot-agent",
+      "role": "agent",
+      "tags": ["AI", "对话", "记忆", "工具调用"]
+    },
+    {
       "repo": "AlonaBot/alonabot-adapter-qq",
       "role": "adapter",
       "tags": ["QQ", "官方机器人", "Webhook", "WebSocket"]
