@@ -60,11 +60,6 @@
       "repo": "OaHaij666/alonabot-plugin-group-activity",
       "role": "plugin",
       "tags": ["group", "statistics", "leaderboard"]
-    },
-    {
-      "repo": "AlonaBot/alonabot-plugin-websearch",
-      "role": "plugin",
-      "tags": ["AI", "网页搜索", "工具调用"]
     }
   ]
 }
