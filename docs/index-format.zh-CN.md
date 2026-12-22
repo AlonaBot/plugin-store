@@ -25,6 +25,8 @@ WebUI 从组件的 Release 与平台归档声明读取展示信息。名称、�
 
 Core 在 [`contracts/pluginindex`](https://github.com/AlonaBot/AlonaBot/tree/main/contracts/pluginindex) 定义格式。[部署指南](https://alonabot.github.io/docs/usage/webui)说明用户如何从商店安装。
 
+`storegen` 校验归档后，将适配器清单的 `adapter_id` 写入 `store.json` 对应条目。`index.json` 沿用原格式。旧快照中缺少该字段的条目仍可手动安装，按平台推荐时会跳过。
+
 ## 校验改动
 
 ```sh

@@ -25,6 +25,8 @@ The WebUI reads display information from the component's Release and platform ar
 
 Core defines the format in [`contracts/pluginindex`](https://github.com/AlonaBot/AlonaBot/tree/main/contracts/pluginindex). Its [deployment guide](https://alonabot.github.io/en/docs/usage/webui) explains how users install from the store.
 
+After verifying an archive, `storegen` copies the adapter manifest’s `adapter_id` into its `store.json` entry. Keep the existing `index.json` format. Entries without this field in older snapshots remain available for manual installation and are skipped in platform recommendations.
+
 ## Validate an edit
 
 ```sh
