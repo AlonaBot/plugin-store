@@ -1,41 +1,20 @@
-# 收录申请：预检自动读取最新 Release 与角色，审核通过后更新索引。
-name: 收录插件 / Submit a component
-description: 收录已发布的组件。List a component with a published Release.
+# 组件收录申请：仅需仓库与可选标签，预检自动读取最新正式 Release 与组件角色。
+name: 收录组件 / Submit a component
+description: 申请将组件加入商店 / List a component in the store
 title: "[Index] "
-labels: [enhancement, "area: index"]
 assignees: [FlanChanXwO]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        官方 WebUI 与文档站商店的发布弹窗会预填本表单。
-        申请只需填写仓库与可选标签；最新 Release、组件角色、名称、版本、描述与图标均由商店从最新正式 Release 的归档中自动读取并校验。
-        The WebUI and docs store publish dialogs prefill this form. Only the
-        repository and optional tags are needed; the store automatically reads
-        and verifies the latest Release, role, name, version, description, and
-        icon from its release archives.
   - type: input
     id: repo
     attributes:
       label: 仓库 / Repository
-      description: owner/name 形式，与已发布正式 Release 的公开仓库一致。Use the public repository containing the latest Release.
-      placeholder: AlonaBot/alonabot-plugin-builtin
+      description: 已发布正式 Release 的公开仓库 / Public repository with a published Release
+      placeholder: owner/name
     validations:
       required: true
   - type: input
     id: tags
     attributes:
       label: 标签 / Tags
-      description: 可选，逗号分隔，用于商店检索。Optional comma-separated search tags.
+      description: 可选，逗号分隔 / Optional, comma-separated
       placeholder: help,commands
-  - type: checkboxes
-    id: confirm
-    attributes:
-      label: 确认 / Confirmations
-      options:
-        - label: 该仓库最新正式 Release 已提供含 plugin.yaml 与必要资源的平台归档。The latest published Release provides platform archives with plugin.yaml and required resources.
-          required: true
-        - label: 仓库提供实际组件，且索引中没有重复条目。The repository contains a component and has no duplicate index entry.
-          required: true
-        - label: 我明白是否收录由维护者审核决定。I understand that maintainers review listing requests.
-          required: true

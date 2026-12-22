@@ -1,11 +1,14 @@
+# 组件下架申请：提供已收录仓库与下架原因，审核通过后从索引移除。
 name: 下架组件 / Remove a component
-description: 申请从商店移除组件 / Request delisting
+description: 申请从商店移除组件 / Request component delisting
 title: "[Remove] "
+assignees: [FlanChanXwO]
 body:
   - type: input
     id: repo
     attributes:
       label: 仓库 / Repository
+      description: 已收录组件的仓库 / Repository of the listed component
       placeholder: owner/name
     validations:
       required: true
@@ -13,5 +16,6 @@ body:
     id: reason
     attributes:
       label: 下架原因 / Reason
+      description: 简述移除原因 / Briefly explain why it should be removed
     validations:
       required: true
