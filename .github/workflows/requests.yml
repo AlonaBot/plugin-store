@@ -1,12 +1,12 @@
 name: Component requests
 on:
   issues:
-    types: [opened, edited, reopened, labeled, unlabeled]
+    types: [opened, edited, reopened, closed]
   workflow_dispatch:
   issue_comment:
     types: [created]
   workflow_run:
-    workflows: [Listing validation, Store snapshot]
+    workflows: [Store snapshot]
     types: [completed]
 permissions:
   actions: write
@@ -16,7 +16,7 @@ permissions:
 concurrency: component-requests
 jobs:
   queue:
-    if: (github.event_name != 'issue_comment' || github.event.comment.body == '/recheck') && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.name == 'Listing validation' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'))
+    if: (github.event_name != 'issue_comment' || github.event.comment.body == '/recheck') && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
