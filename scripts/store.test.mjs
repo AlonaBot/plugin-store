@@ -32,16 +32,21 @@ test('按完整仓库名去重和下架', () => {
   assert.throws(() => parse('### 仓库 / Repository\n../p'));
 });
 
-test('仅组织成员免审批，提交者角色与包角色分离', () => {
+test('仅组织成员免审批，精简表单无需角色与 Release 地址并兼容旧字段', () => {
   assert.ok(trusted('MEMBER'));
   assert.ok(!trusted('COLLABORATOR'));
   assert.ok(!trusted('CONTRIBUTOR'));
   const request = parse(
-    '### 仓库 / Repository\nA/p\n### 角色 / Role\nplugin\n### 标签 / Tags\n统计, group\n### Release 地址 / Release URL\nhttps://github.com/A/p/releases/tag/v1\n### 确认 / Confirmations\n- [x] a\n- [x] b\n- [x] c',
+    '### 仓库 / Repository\nA/p\n### 标签 / Tags\n统计, group\n### 确认 / Confirmations\n- [x] a\n- [x] b\n- [x] c',
   );
-  assert.deepEqual(change({ plugins: [] }, request).plugins, [
+  assert.deepEqual(request, { repo: 'A/p', tags: ['统计', 'group'] });
+  assert.deepEqual(change({ plugins: [] }, { ...request, role: 'plugin' }).plugins, [
     { repo: 'A/p', role: 'plugin', tags: ['统计', 'group'] },
   ]);
+  const legacy = parse(
+    '### 仓库 / Repository\nA/p\n### 角色 / Role\nadapter\n### 标签 / Tags\n_No response_\n### Release 地址 / Release URL\nhttps://github.com/A/p/releases/tag/v1\n### 确认 / Confirmations\n- [x] a\n- [x] b\n- [x] c',
+  );
+  assert.deepEqual(legacy, { repo: 'A/p', tags: [] });
 });
 
 import { inspect } from './monitor.mjs';

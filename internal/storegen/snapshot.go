@@ -127,3 +127,35 @@ func Generate(ctx context.Context, indexPath, out string) error {
 	log.Printf("wrote %s: %d items, %d errors", out, len(result.Items), len(result.Errors))
 	return nil
 }
+
+// Inspect 检查单个仓库的最新正式 Release 与全部平台归档，从包内 plugin.yaml 自动识别组件角色与规范仓库名，
+// 并按 snapshot.json 相同结构输出单条目结果，供收录预检脚本消费。
+func Inspect(ctx context.Context, repo, out string) error {
+	parts := strings.Split(repo, "/")
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" || parts[0] == "." || parts[0] == ".." || parts[1] == "." || parts[1] == ".." {
+		return fmt.Errorf("invalid repository %q", repo)
+	}
+	c := &client{http: &http.Client{Timeout: requestTimeout}, token: os.Getenv("GITHUB_TOKEN")}
+	value, err := c.entry(ctx, pluginindex.Plugin{Repo: repo}, entry{})
+	if err != nil {
+		return err
+	}
+	result := store{
+		Version:     2,
+		GeneratedAt: time.Now().UTC().Format(time.RFC3339),
+		Items:       []entry{value},
+		Errors:      []entryError{},
+	}
+	encoded, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(out, append(encoded, '\n'), 0o644); err != nil {
+		return err
+	}
+	log.Printf("inspected %s: id=%s role=%s version=%s", value.Repo, value.ID, value.Role, value.Version)
+	return nil
+}
