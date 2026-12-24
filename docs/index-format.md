@@ -23,7 +23,7 @@ Add a component repository to `index.json` using this structure:
 
 The WebUI reads display information from the component's Release and platform archive declaration. Keep names, versions, descriptions, icons and download URLs in the component repository. The index follows repositories without pinning their release versions.
 
-Core defines the format in [`contracts/pluginindex`](https://github.com/AlonaBot/AlonaBot/tree/main/contracts/pluginindex). Its [deployment guide](https://alonabot.github.io/en/docs/usage/webui) explains how users install from the store.
+The format is defined in [`internal/pluginindex`](../internal/pluginindex/index.go). The [deployment guide](https://alonabot.github.io/en/docs/usage/webui) explains how users install from the store.
 
 The source index stays at version 1. Published format v2 uses `store.json` for the summary and revision, with 12 entries per `pages/N.json` and a `search.json` for global filters, sorting and search under that revision. WebUI reads the root `search.json`. Cards retain `adapter_id`; `snapshot.json` stores full archive metadata for incremental builds.
 

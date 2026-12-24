@@ -11,7 +11,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/AlonaBot/AlonaBot/contracts/pluginindex"
+	"github.com/AlonaBot/plugin-store/internal/pluginindex"
 )
 
 func buildTestArchive(t *testing.T, manifestYAML string) ([]byte, string) {

@@ -1,11 +1,11 @@
-// 校验 index.json 是否符合 Core contracts/pluginindex 的插件源格式。
+// 校验 index.json 是否符合 internal/pluginindex 的插件源格式。
 // 用法：node scripts/check-index.mjs [文件路径]，缺省校验仓库根目录的 index.json。
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const indexPath = process.argv[2] ?? fileURLToPath(new URL('../index.json', import.meta.url));
 
-/** 抛出带 JSON 路径的错误，与 Core 的 pluginindex 报错风格一致。 */
+/** 抛出带 JSON 路径的错误，与 internal/pluginindex 报错风格一致。 */
 function fail(path, message) {
   throw new Error(`index.json:${path}: ${message}`);
 }
@@ -25,10 +25,10 @@ for (const key of Object.keys(document)) {
 if (document.version !== 1) fail('$.version', `expected 1, got ${JSON.stringify(document.version)}`);
 if (!Array.isArray(document.plugins)) fail('$.plugins', 'expected an array');
 
-/** 角色与 Core contracts/pluginindex 的四种组件类型一致。 */
+/** 角色与 internal/pluginindex 的四种组件类型一致。 */
 const roles = new Set(['plugin', 'adapter', 'agent', 'webui']);
 
-/** owner/name 形式，与 Core 的 repositoryName 正则逐字相同。 */
+/** owner/name 形式，与 internal/pluginindex 的 repositoryName 正则逐字相同。 */
 const repositoryName = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
 const seen = new Map();
