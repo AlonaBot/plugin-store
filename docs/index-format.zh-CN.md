@@ -23,7 +23,7 @@
 
 WebUI 从组件的 Release 与平台归档声明读取展示信息。名称、版本、描述、图标与下载地址由组件仓库维护；索引跟随仓库，不固定发行版本。
 
-Core 在 [`contracts/pluginindex`](https://github.com/AlonaBot/AlonaBot/tree/main/contracts/pluginindex) 定义格式。[部署指南](https://alonabot.github.io/docs/usage/webui)说明用户如何从商店安装。
+格式由本仓库的 [`internal/pluginindex`](../internal/pluginindex/index.go) 定义。[部署指南](https://alonabot.github.io/docs/usage/webui)说明用户如何从商店安装。
 
 收录清单仍使用版本 1。发布格式为版本 2：`store.json` 提供概要和版本目录，目录内 `pages/N.json` 每页 12 项，`search.json` 供全局搜索、筛选和排序。WebUI 直接读取根目录的 `search.json`。摘要保留适配器的 `adapter_id`，完整归档信息写入用于增量生成的 `snapshot.json`。
 

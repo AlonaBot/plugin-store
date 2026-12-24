@@ -13,7 +13,7 @@ import (
 	"strings"
 
 	"github.com/AlonaBot/AlonaBot/contracts/manifest"
-	"github.com/AlonaBot/AlonaBot/contracts/pluginindex"
+	"github.com/AlonaBot/plugin-store/internal/pluginindex"
 )
 
 const (

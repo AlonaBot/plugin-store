@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AlonaBot/AlonaBot/contracts/pluginindex"
+	"github.com/AlonaBot/plugin-store/internal/pluginindex"
 )
 
 // store 是 snapshot.json 的顶层结构，字段名与 WebUI 商店接口一致。
