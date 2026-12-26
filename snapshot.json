@@ -1,0 +1,785 @@
+{
+  "version": 2,
+  "generated_at": "2026-12-26T09:37:10Z",
+  "items": [
+    {
+      "repo": "AlonaBot/alonabot-webui",
+      "role": "webui",
+      "tags": [
+        "WebUI",
+        "管理控制台"
+      ],
+      "id": "alonabot-webui-admin",
+      "name": "AlonaBot WebUI",
+      "description": "Official AlonaBot admin console for components, store, accounts, models, profiles, permissions, live logs, and telemetry.",
+      "version": "0.6.0",
+      "author": "AlonaBot",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-webui/v0.6.0/assets/icons/webui.svg",
+      "release_url": "https://github.com/AlonaBot/alonabot-webui/releases/tag/v0.6.0",
+      "published_at": "2026-12-26T08:09:47Z",
+      "assets": [
+        {
+          "name": "alonabot-webui-admin-0.6.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-webui/releases/download/v0.6.0/alonabot-webui-admin-0.6.0-darwin-amd64.tar.gz",
+          "size": 7949115,
+          "sha256": "d34c654c9a76d50e78d3f7081db489975f79c6353101578203e64f6eddfe7a15"
+        },
+        {
+          "name": "alonabot-webui-admin-0.6.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-webui/releases/download/v0.6.0/alonabot-webui-admin-0.6.0-darwin-arm64.tar.gz",
+          "size": 7572937,
+          "sha256": "629eb2bfd3c6216448f69e65adde96b45c6bec12db8365b8d9d091886270c6f5"
+        },
+        {
+          "name": "alonabot-webui-admin-0.6.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-webui/releases/download/v0.6.0/alonabot-webui-admin-0.6.0-linux-amd64.tar.gz",
+          "size": 7932421,
+          "sha256": "9fa8531a8cf4163f2fdbb76e0764e8e6263a6064d0231085ac7e32c483ce97ad"
+        },
+        {
+          "name": "alonabot-webui-admin-0.6.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-webui/releases/download/v0.6.0/alonabot-webui-admin-0.6.0-linux-arm64.tar.gz",
+          "size": 7411307,
+          "sha256": "c5e855af8272ce5de59d35e62a55843cc9e179b77844cf582732a83af87b58a5"
+        },
+        {
+          "name": "alonabot-webui-admin-0.6.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-webui/releases/download/v0.6.0/alonabot-webui-admin-0.6.0-windows-amd64.tar.gz",
+          "size": 7989849,
+          "sha256": "ba61b427a5b015893194b8b0b2cfde04f02c8adbac6342d420b20c57a9017652"
+        }
+      ]
+    },
+    {
+      "repo": "AlonaBot/alonabot-agent",
+      "role": "agent",
+      "tags": [
+        "AI",
+        "对话",
+        "记忆",
+        "工具调用"
+      ],
+      "id": "alonabot-agent-official",
+      "name": "AlonaBot Agent",
+      "description": "Official AI Agent with multi-LLM providers, personas, memory, MCP servers, skills, vision, scheduled tasks, and tools.",
+      "version": "0.6.0",
+      "author": "AlonaBot",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-agent/v0.6.0/assets/icons/agent.svg",
+      "release_url": "https://github.com/AlonaBot/alonabot-agent/releases/tag/v0.6.0",
+      "published_at": "2026-12-26T08:21:13Z",
+      "assets": [
+        {
+          "name": "alonabot-agent-official-0.6.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-agent/releases/download/v0.6.0/alonabot-agent-official-0.6.0-darwin-amd64.tar.gz",
+          "size": 17552749,
+          "sha256": "0713c3aaf8a84c956958d2800f00f9e4d5085f7ab59ebff379a2bc763466a417"
+        },
+        {
+          "name": "alonabot-agent-official-0.6.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-agent/releases/download/v0.6.0/alonabot-agent-official-0.6.0-darwin-arm64.tar.gz",
+          "size": 16674008,
+          "sha256": "edc327a903a057e26205cabaed596a337f4bb7094c7c2fee2c1346cee9b8f043"
+        },
+        {
+          "name": "alonabot-agent-official-0.6.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-agent/releases/download/v0.6.0/alonabot-agent-official-0.6.0-linux-amd64.tar.gz",
+          "size": 17233590,
+          "sha256": "e279fc0b78ea64cf1798f87f812804c7a06fc2ed374144d51ff45440f9fc0459"
+        },
+        {
+          "name": "alonabot-agent-official-0.6.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-agent/releases/download/v0.6.0/alonabot-agent-official-0.6.0-linux-arm64.tar.gz",
+          "size": 15865901,
+          "sha256": "3b4623952b614b4f3a78d1a1a7bd3811df2ce912087d07cca8238bb7ed1bd5fe"
+        },
+        {
+          "name": "alonabot-agent-official-0.6.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-agent/releases/download/v0.6.0/alonabot-agent-official-0.6.0-windows-amd64.tar.gz",
+          "size": 17619253,
+          "sha256": "7711c135d1d2a198665f19b2ffe758a9f786fb6120eefd5c78ae3d6302b99e1f"
+        }
+      ]
+    },
+    {
+      "adapter_id": "qq",
+      "repo": "AlonaBot/alonabot-adapter-qq",
+      "role": "adapter",
+      "tags": [
+        "QQ",
+        "官方机器人",
+        "Webhook",
+        "WebSocket"
+      ],
+      "id": "alonabot-adapter-qq",
+      "name": "QQ",
+      "description": "Official QQ Bot API adapter with messaging, media and buttons",
+      "version": "0.3.0",
+      "author": "AlonaBot",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-adapter-qq/v0.3.0/assets/qq.png",
+      "release_url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/tag/v0.3.0",
+      "published_at": "2026-12-26T08:13:04Z",
+      "assets": [
+        {
+          "name": "alonabot-adapter-qq-0.3.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.0/alonabot-adapter-qq-0.3.0-darwin-amd64.tar.gz",
+          "size": 5571820,
+          "sha256": "413fa68a9860c11a3ac51ec8a2e8717ce4318abd2b4cbf5b9013ffbc42d85250"
+        },
+        {
+          "name": "alonabot-adapter-qq-0.3.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.0/alonabot-adapter-qq-0.3.0-darwin-arm64.tar.gz",
+          "size": 5162109,
+          "sha256": "2b4a016d8b64667090b5950d10b6d94d8726deb9811b93127d43c67cf510fd83"
+        },
+        {
+          "name": "alonabot-adapter-qq-0.3.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.0/alonabot-adapter-qq-0.3.0-linux-amd64.tar.gz",
+          "size": 5470391,
+          "sha256": "720b9b3a206f1b86572ffa40a179de3c9fbac12e54e237da7e61e5eba56b9116"
+        },
+        {
+          "name": "alonabot-adapter-qq-0.3.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.0/alonabot-adapter-qq-0.3.0-linux-arm64.tar.gz",
+          "size": 4955813,
+          "sha256": "adcb783bf69ed38bebf0c29edb219a05c3d0ec1d4e9372cb951385e344e5b7fd"
+        },
+        {
+          "name": "alonabot-adapter-qq-0.3.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.0/alonabot-adapter-qq-0.3.0-windows-amd64.tar.gz",
+          "size": 5624670,
+          "sha256": "7d133aa41037e2e0c7566e85211efee04e8a3f8c1d09d324bba07503bce9f951"
+        }
+      ]
+    },
+    {
+      "adapter_id": "telegram",
+      "repo": "AlonaBot/alonabot-adapter-telegram",
+      "role": "adapter",
+      "tags": [
+        "Telegram"
+      ],
+      "id": "alonabot-adapter-telegram",
+      "name": "Telegram",
+      "description": "Official Telegram Bot API adapter",
+      "version": "0.6.0",
+      "author": "AlonaBot",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-adapter-telegram/v0.6.0/assets/telegram.svg",
+      "release_url": "https://github.com/AlonaBot/alonabot-adapter-telegram/releases/tag/v0.6.0",
+      "published_at": "2026-12-26T08:04:43Z",
+      "assets": [
+        {
+          "name": "alonabot-adapter-telegram-0.6.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-telegram/releases/download/v0.6.0/alonabot-adapter-telegram-0.6.0-darwin-amd64.tar.gz",
+          "size": 5492788,
+          "sha256": "fb7b7439a2f46480094a3a7b3ca8ad0ae7807bb0411ba93c0e602b2a33f08b6a"
+        },
+        {
+          "name": "alonabot-adapter-telegram-0.6.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-telegram/releases/download/v0.6.0/alonabot-adapter-telegram-0.6.0-darwin-arm64.tar.gz",
+          "size": 5105787,
+          "sha256": "ff8a0c00fd71d8f5d0d5be2ada1653037bd76352a1ef7b340a8e0ea0d570ea4f"
+        },
+        {
+          "name": "alonabot-adapter-telegram-0.6.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-telegram/releases/download/v0.6.0/alonabot-adapter-telegram-0.6.0-linux-amd64.tar.gz",
+          "size": 5393216,
+          "sha256": "0d4f003a9d7873089b7004cff5a5af14de3daa4104d8e40464891e8d91678004"
+        },
+        {
+          "name": "alonabot-adapter-telegram-0.6.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-telegram/releases/download/v0.6.0/alonabot-adapter-telegram-0.6.0-linux-arm64.tar.gz",
+          "size": 4879363,
+          "sha256": "38541bbdbffc9ac419f3ace9f10772c99916d907d99bebae52c7229e3a1edf7c"
+        },
+        {
+          "name": "alonabot-adapter-telegram-0.6.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-telegram/releases/download/v0.6.0/alonabot-adapter-telegram-0.6.0-windows-amd64.tar.gz",
+          "size": 5544219,
+          "sha256": "c955f3603102c4f399249e64e3c06f1b88b4a0dab887913a93e8d998f6f294b9"
+        }
+      ]
+    },
+    {
+      "adapter_id": "onebot11",
+      "repo": "AlonaBot/alonabot-adapter-onebot11",
+      "role": "adapter",
+      "tags": [
+        "OneBot11",
+        "QQ"
+      ],
+      "id": "alonabot-adapter-onebot11",
+      "name": "OneBot 11",
+      "description": "Official OneBot 11 adapter",
+      "version": "0.6.0",
+      "author": "AlonaBot",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-adapter-onebot11/v0.6.0/assets/onebot.png",
+      "release_url": "https://github.com/AlonaBot/alonabot-adapter-onebot11/releases/tag/v0.6.0",
+      "published_at": "2026-12-26T08:08:24Z",
+      "assets": [
+        {
+          "name": "alonabot-adapter-onebot11-0.6.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-onebot11/releases/download/v0.6.0/alonabot-adapter-onebot11-0.6.0-darwin-amd64.tar.gz",
+          "size": 5760919,
+          "sha256": "c079cd7320139ea447525aa34a6ab690eada48c14a634c273a002ca492354c33"
+        },
+        {
+          "name": "alonabot-adapter-onebot11-0.6.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-onebot11/releases/download/v0.6.0/alonabot-adapter-onebot11-0.6.0-darwin-arm64.tar.gz",
+          "size": 5346871,
+          "sha256": "6249e9b8ebd0722733bdb3aaf03ad80e7842f02a6fbe3e820a67b83c901c7700"
+        },
+        {
+          "name": "alonabot-adapter-onebot11-0.6.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-onebot11/releases/download/v0.6.0/alonabot-adapter-onebot11-0.6.0-linux-amd64.tar.gz",
+          "size": 5645138,
+          "sha256": "1e5e3430864862a335f4a8e28120d6985fb468f5c3c36e9c617f017a87e45f50"
+        },
+        {
+          "name": "alonabot-adapter-onebot11-0.6.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-onebot11/releases/download/v0.6.0/alonabot-adapter-onebot11-0.6.0-linux-arm64.tar.gz",
+          "size": 5118782,
+          "sha256": "2b890fa16e5fbdcc2f4151b57e65b374fc5b788ac615f01537d79f508590bb57"
+        },
+        {
+          "name": "alonabot-adapter-onebot11-0.6.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-adapter-onebot11/releases/download/v0.6.0/alonabot-adapter-onebot11-0.6.0-windows-amd64.tar.gz",
+          "size": 5814737,
+          "sha256": "50b14ad7f45274ebc088a7d5652b06b0d548af584c0e06cb840e7260e4953fec"
+        }
+      ]
+    },
+    {
+      "repo": "AlonaBot/alonabot-plugin-builtin",
+      "role": "plugin",
+      "tags": [
+        "help",
+        "commands"
+      ],
+      "id": "alonabot-plugin-builtin-official",
+      "name": "Builtin",
+      "description": "Image help menu, built-in commands and Agent tools",
+      "version": "0.3.0",
+      "author": "AlonaBot",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-plugin-builtin/v0.3.0/assets/icons/builtin.svg",
+      "release_url": "https://github.com/AlonaBot/alonabot-plugin-builtin/releases/tag/v0.3.0",
+      "published_at": "2026-12-26T08:05:37Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-builtin-official-0.3.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-builtin/releases/download/v0.3.0/alonabot-plugin-builtin-official-0.3.0-darwin-amd64.tar.gz",
+          "size": 20641660,
+          "sha256": "910a19455792886da2b73d0826ba680f911ef62ef1f574936d813551642dc5a8"
+        },
+        {
+          "name": "alonabot-plugin-builtin-official-0.3.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-builtin/releases/download/v0.3.0/alonabot-plugin-builtin-official-0.3.0-darwin-arm64.tar.gz",
+          "size": 20230591,
+          "sha256": "a0b0e88a8c64f92395f88a044ee3700780d6a9d7b32af095401c1281baad6130"
+        },
+        {
+          "name": "alonabot-plugin-builtin-official-0.3.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-builtin/releases/download/v0.3.0/alonabot-plugin-builtin-official-0.3.0-linux-amd64.tar.gz",
+          "size": 20539036,
+          "sha256": "470f31c9cfcf6a843436fcdf0ea3aa0a4448e7369a6968b9c6a590591c718c6c"
+        },
+        {
+          "name": "alonabot-plugin-builtin-official-0.3.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-builtin/releases/download/v0.3.0/alonabot-plugin-builtin-official-0.3.0-linux-arm64.tar.gz",
+          "size": 20027206,
+          "sha256": "e231231b0cbed51557bc72fa301117476bc4c3766c6b2257c5e83d008791074a"
+        },
+        {
+          "name": "alonabot-plugin-builtin-official-0.3.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-builtin/releases/download/v0.3.0/alonabot-plugin-builtin-official-0.3.0-windows-amd64.tar.gz",
+          "size": 20693903,
+          "sha256": "117e17d850a3c16dca521b1529f72c51da5831c8b8eddaf03e87c06c2e4101e3"
+        }
+      ]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-setu",
+      "role": "plugin",
+      "tags": [
+        "色图",
+        "插画",
+        "OneBot11"
+      ],
+      "id": "alonabot-plugin-setu",
+      "name": "Setu",
+      "description": "Send random illustrations and daily fortune cards with per-conversation settings.",
+      "version": "0.4.0",
+      "author": "FlanChanXwO",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/FlanChanXwO/alonabot-plugin-setu/v0.4.0/logo.webp",
+      "release_url": "https://github.com/FlanChanXwO/alonabot-plugin-setu/releases/tag/v0.4.0",
+      "published_at": "2026-12-26T09:26:06Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-setu-0.4.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-setu/releases/download/v0.4.0/alonabot-plugin-setu-0.4.0-darwin-amd64.tar.gz",
+          "size": 24876456,
+          "sha256": "097c2b66335144b61d6d02d4189abf185d7d9021c3330fbe9e915769a63bc66c"
+        },
+        {
+          "name": "alonabot-plugin-setu-0.4.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-setu/releases/download/v0.4.0/alonabot-plugin-setu-0.4.0-darwin-arm64.tar.gz",
+          "size": 24298727,
+          "sha256": "f1047ee5efd413f53886ba96f751508f0aba34cf0eb7aa50c2081098982f0647"
+        },
+        {
+          "name": "alonabot-plugin-setu-0.4.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-setu/releases/download/v0.4.0/alonabot-plugin-setu-0.4.0-linux-amd64.tar.gz",
+          "size": 24819385,
+          "sha256": "f446de35b80a3440450810b88108b542c7256cf8bf30b45acc9b531cce39b23e"
+        },
+        {
+          "name": "alonabot-plugin-setu-0.4.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-setu/releases/download/v0.4.0/alonabot-plugin-setu-0.4.0-linux-arm64.tar.gz",
+          "size": 24058462,
+          "sha256": "88c44ca84faf1117b0e4bbbb92b86fdd6809f2b155623b9daac54ae5880d4af0"
+        },
+        {
+          "name": "alonabot-plugin-setu-0.4.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-setu/releases/download/v0.4.0/alonabot-plugin-setu-0.4.0-windows-amd64.tar.gz",
+          "size": 24917694,
+          "sha256": "e79149983616d4751dff14ee80f4f9137318711328cd2fd8cda523e5382de821"
+        }
+      ]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-github-cards",
+      "role": "plugin",
+      "tags": [
+        "GitHub",
+        "链接预览",
+        "订阅通知"
+      ],
+      "id": "alonabot-plugin-github-cards",
+      "name": "GitHub Cards",
+      "description": "GitHub 链接卡片、仓库查询与订阅通知 / GitHub link previews, repository queries, and subscription notifications",
+      "version": "0.3.0",
+      "author": "FlanChanXwO",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/FlanChanXwO/alonabot-plugin-github-cards/v0.3.0/logo.svg",
+      "release_url": "https://github.com/FlanChanXwO/alonabot-plugin-github-cards/releases/tag/v0.3.0",
+      "published_at": "2026-12-26T09:30:41Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-github-cards-0.3.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-github-cards/releases/download/v0.3.0/alonabot-plugin-github-cards-0.3.0-darwin-amd64.tar.gz",
+          "size": 23367679,
+          "sha256": "b2d42d36e47e9e979996597d300fea4ed0ab8555f39f22f1a2536c6e1345b853"
+        },
+        {
+          "name": "alonabot-plugin-github-cards-0.3.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-github-cards/releases/download/v0.3.0/alonabot-plugin-github-cards-0.3.0-darwin-arm64.tar.gz",
+          "size": 22921188,
+          "sha256": "032374b0cccd26a8bffd234e53bd602cc0f6c2f4a3bdca6e27d4e1f80f129e7d"
+        },
+        {
+          "name": "alonabot-plugin-github-cards-0.3.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-github-cards/releases/download/v0.3.0/alonabot-plugin-github-cards-0.3.0-linux-amd64.tar.gz",
+          "size": 23273708,
+          "sha256": "ac56834bcde6093254b0d43bd851293507a73ae7650ec128b7250f1dc51d2539"
+        },
+        {
+          "name": "alonabot-plugin-github-cards-0.3.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-github-cards/releases/download/v0.3.0/alonabot-plugin-github-cards-0.3.0-linux-arm64.tar.gz",
+          "size": 22510585,
+          "sha256": "22bf70597ffe0bfff59e301612c1e4c00c8af411a6ee4ee396467ebd4c7234c1"
+        },
+        {
+          "name": "alonabot-plugin-github-cards-0.3.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-github-cards/releases/download/v0.3.0/alonabot-plugin-github-cards-0.3.0-windows-amd64.tar.gz",
+          "size": 23411478,
+          "sha256": "647fba093c4e573e0444e6dcc4cf776739f1a46b49abc154653e2b0ffff8b6b4"
+        }
+      ]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-rollpig",
+      "role": "plugin",
+      "tags": [
+        "今日小猪",
+        "娱乐",
+        "每日抽签"
+      ],
+      "id": "alonabot-plugin-rollpig",
+      "name": "今日小猪",
+      "description": "Draw your daily pig and send its illustrated personality card",
+      "version": "0.2.0",
+      "author": "FlanChanXwO",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/FlanChanXwO/alonabot-plugin-rollpig/v0.2.0/icon.png",
+      "release_url": "https://github.com/FlanChanXwO/alonabot-plugin-rollpig/releases/tag/v0.2.0",
+      "published_at": "2026-12-26T09:23:22Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-rollpig-0.2.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rollpig/releases/download/v0.2.0/alonabot-plugin-rollpig-0.2.0-darwin-amd64.tar.gz",
+          "size": 16399974,
+          "sha256": "fa9e61e5d3088299a7ca967b3ec991b8099e0bff4cb4f49961c23fa2ed5e7d91"
+        },
+        {
+          "name": "alonabot-plugin-rollpig-0.2.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rollpig/releases/download/v0.2.0/alonabot-plugin-rollpig-0.2.0-darwin-arm64.tar.gz",
+          "size": 16136290,
+          "sha256": "d6eb058fd14cb89af72bcc6147c3c88853f58014bbfba84c9744d1522182b5bd"
+        },
+        {
+          "name": "alonabot-plugin-rollpig-0.2.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rollpig/releases/download/v0.2.0/alonabot-plugin-rollpig-0.2.0-linux-amd64.tar.gz",
+          "size": 16375312,
+          "sha256": "47a6909868d75e04cb6e2215a0542cb7c15a23ec519fe7b98eb40466843d1c8e"
+        },
+        {
+          "name": "alonabot-plugin-rollpig-0.2.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rollpig/releases/download/v0.2.0/alonabot-plugin-rollpig-0.2.0-linux-arm64.tar.gz",
+          "size": 15908374,
+          "sha256": "97eb433bdee49ac86230c175e36d41f05a09f8102cd238062a4022e8822dbb82"
+        },
+        {
+          "name": "alonabot-plugin-rollpig-0.2.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rollpig/releases/download/v0.2.0/alonabot-plugin-rollpig-0.2.0-windows-amd64.tar.gz",
+          "size": 16444876,
+          "sha256": "8d38510c4380841a3060da8118df6b18cfa8b3ef5b3e1e19c3d38a311acde376"
+        }
+      ]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-rss",
+      "role": "plugin",
+      "tags": [
+        "RSS",
+        "Atom",
+        "订阅推送"
+      ],
+      "id": "alonabot-plugin-rss",
+      "name": "RSS",
+      "description": "RSS subscriptions and media delivery / RSS 订阅与媒体推送",
+      "version": "0.2.0",
+      "author": "FlanChanXwO",
+      "stars": 0,
+      "release_url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/tag/v0.2.0",
+      "published_at": "2026-12-26T09:27:56Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-rss-0.2.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.2.0/alonabot-plugin-rss-0.2.0-darwin-amd64.tar.gz",
+          "size": 9785238,
+          "sha256": "5cd998e099dabe7eabedc70a52a977a14f5a2bf17c136cbdd72f5d4088cc3194"
+        },
+        {
+          "name": "alonabot-plugin-rss-0.2.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.2.0/alonabot-plugin-rss-0.2.0-darwin-arm64.tar.gz",
+          "size": 9238445,
+          "sha256": "6d3bdb6cf359def995bf0c7de626661c7f66bb9ecce668c1d73162c4e7d01b64"
+        },
+        {
+          "name": "alonabot-plugin-rss-0.2.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.2.0/alonabot-plugin-rss-0.2.0-linux-amd64.tar.gz",
+          "size": 9727856,
+          "sha256": "5a8be17268a39713ace58e50d33b9931d6b1ba46d3b5260fc55443dbe86e9461"
+        },
+        {
+          "name": "alonabot-plugin-rss-0.2.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.2.0/alonabot-plugin-rss-0.2.0-linux-arm64.tar.gz",
+          "size": 8968273,
+          "sha256": "55098c39da3d1c087ac08a28a35e8bf880c73098fb2cd24e50a8689de145a277"
+        },
+        {
+          "name": "alonabot-plugin-rss-0.2.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.2.0/alonabot-plugin-rss-0.2.0-windows-amd64.tar.gz",
+          "size": 9856762,
+          "sha256": "4c8b1ad2a775e174314f223ef6182caaf70af93f67d34136864cd75227089f59"
+        }
+      ]
+    },
+    {
+      "repo": "FlanChanXwO/alonabot-plugin-reread",
+      "role": "plugin",
+      "tags": [
+        "复读",
+        "群聊",
+        "娱乐"
+      ],
+      "id": "alonabot-plugin-reread",
+      "name": "复读姬",
+      "description": "Repeat matching group text, images and OneBot faces",
+      "version": "0.2.0",
+      "author": "FlanChanXwO",
+      "stars": 0,
+      "release_url": "https://github.com/FlanChanXwO/alonabot-plugin-reread/releases/tag/v0.2.0",
+      "published_at": "2026-12-26T09:21:01Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-reread-0.2.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-reread/releases/download/v0.2.0/alonabot-plugin-reread-0.2.0-darwin-amd64.tar.gz",
+          "size": 4730206,
+          "sha256": "371d164e0bbbcc813e4ec1a5c013c9913dd2dee5fc7913f199ca7d46e6779c41"
+        },
+        {
+          "name": "alonabot-plugin-reread-0.2.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-reread/releases/download/v0.2.0/alonabot-plugin-reread-0.2.0-darwin-arm64.tar.gz",
+          "size": 4382451,
+          "sha256": "5e1553a03538c42ede58005603f5cd6080754e274c2a898906f616c31014cb7d"
+        },
+        {
+          "name": "alonabot-plugin-reread-0.2.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-reread/releases/download/v0.2.0/alonabot-plugin-reread-0.2.0-linux-amd64.tar.gz",
+          "size": 4641736,
+          "sha256": "2487a8e1b1a5fe36b77e132a221daa290606933bb4fdcaeda9eb33c0b5fcdebe"
+        },
+        {
+          "name": "alonabot-plugin-reread-0.2.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-reread/releases/download/v0.2.0/alonabot-plugin-reread-0.2.0-linux-arm64.tar.gz",
+          "size": 4203220,
+          "sha256": "0424af8a9aa7a5b45e22bcabb71e66515859f4b982539ba15f7d456bb3f5a674"
+        },
+        {
+          "name": "alonabot-plugin-reread-0.2.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-reread/releases/download/v0.2.0/alonabot-plugin-reread-0.2.0-windows-amd64.tar.gz",
+          "size": 4782874,
+          "sha256": "a70db5fdbd3d3caaebb60f320d4d41382e4cfaa868ba3685f57a54e177f0c558"
+        }
+      ]
+    },
+    {
+      "repo": "OaHaij666/alonabot-plugin-group-activity",
+      "role": "plugin",
+      "tags": [
+        "group",
+        "statistics",
+        "leaderboard"
+      ],
+      "id": "alonabot-plugin-group-activity",
+      "name": "群发言榜",
+      "description": "Count group messages and deliver on-demand or scheduled activity rankings.",
+      "version": "0.12.0",
+      "author": "OaHaij666",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/OaHaij666/alonabot-plugin-group-activity/v0.12.0/icon.webp",
+      "release_url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/tag/v0.12.0",
+      "published_at": "2026-12-20T09:34:10Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-group-activity-0.12.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-darwin-amd64.tar.gz",
+          "size": 20528783,
+          "sha256": "aa51e1898bd84879f9bfd95e99b43e69536647fd12188abb73262f21d26d8712"
+        },
+        {
+          "name": "alonabot-plugin-group-activity-0.12.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-darwin-arm64.tar.gz",
+          "size": 19710365,
+          "sha256": "900f4d08f7a9e783d604c7088fbb6d68b97fa929bea631369443aaced51bf4e0"
+        },
+        {
+          "name": "alonabot-plugin-group-activity-0.12.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-linux-amd64.tar.gz",
+          "size": 20219588,
+          "sha256": "21244ee45e114ba925de80a3a2248bad07412fb5bb6bebba241bb86e72f5df5d"
+        },
+        {
+          "name": "alonabot-plugin-group-activity-0.12.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-linux-arm64.tar.gz",
+          "size": 19026038,
+          "sha256": "aaa51b6cc74ddcc3d599ff35cc13c86a6342d7ccf1573be1ee15610723264e3a"
+        },
+        {
+          "name": "alonabot-plugin-group-activity-0.12.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-windows-amd64.tar.gz",
+          "size": 20385033,
+          "sha256": "49962e8cd77294fce2b87a144c3779e00091b6717377d5a78831438b917c9219"
+        }
+      ]
+    },
+    {
+      "repo": "AlonaBot/alonabot-plugin-websearch",
+      "role": "plugin",
+      "tags": [
+        "AI",
+        "网页搜索",
+        "工具调用"
+      ],
+      "id": "alonabot-plugin-websearch",
+      "name": "Web Search",
+      "description": "Web search for AI agents with multiple providers and source citations",
+      "version": "0.2.0",
+      "author": "AlonaBot",
+      "stars": 0,
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-plugin-websearch/v0.2.0/assets/icons/websearch.svg",
+      "release_url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/tag/v0.2.0",
+      "published_at": "2026-12-26T08:04:05Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-websearch-0.2.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.2.0/alonabot-plugin-websearch-0.2.0-darwin-amd64.tar.gz",
+          "size": 4988111,
+          "sha256": "680c75a0876732741cf55f7862a3377ac905fe2a7402d0bca8b0c5cd09747873"
+        },
+        {
+          "name": "alonabot-plugin-websearch-0.2.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.2.0/alonabot-plugin-websearch-0.2.0-darwin-arm64.tar.gz",
+          "size": 4625053,
+          "sha256": "3fddce45ce83906d058b6993ec5634075c625c6babe33a776ae87ece86b4d2ea"
+        },
+        {
+          "name": "alonabot-plugin-websearch-0.2.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.2.0/alonabot-plugin-websearch-0.2.0-linux-amd64.tar.gz",
+          "size": 4896259,
+          "sha256": "a2b1e248e1a51146faf59b0f5b538cb73144303e716803035a93bb67df50656e"
+        },
+        {
+          "name": "alonabot-plugin-websearch-0.2.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.2.0/alonabot-plugin-websearch-0.2.0-linux-arm64.tar.gz",
+          "size": 4434452,
+          "sha256": "e3198e30e82323c706714938df57ce2179e26c13d5994354d61a08921e7b5786"
+        },
+        {
+          "name": "alonabot-plugin-websearch-0.2.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.2.0/alonabot-plugin-websearch-0.2.0-windows-amd64.tar.gz",
+          "size": 5041581,
+          "sha256": "3fa3f3ce7e898c0c7efa8d56e1def592f08878f944fbe56f3f965bfa4d974ec5"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
