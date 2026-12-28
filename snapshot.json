@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-26T09:37:10Z",
+  "generated_at": "2026-12-28T11:31:58Z",
   "items": [
     {
       "repo": "AlonaBot/alonabot-webui",
@@ -671,52 +671,52 @@
       "id": "alonabot-plugin-group-activity",
       "name": "群发言榜",
       "description": "Count group messages and deliver on-demand or scheduled activity rankings.",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "author": "OaHaij666",
       "stars": 0,
-      "icon_url": "https://raw.githubusercontent.com/OaHaij666/alonabot-plugin-group-activity/v0.12.0/icon.webp",
-      "release_url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/tag/v0.12.0",
-      "published_at": "2026-12-20T09:34:10Z",
+      "icon_url": "https://raw.githubusercontent.com/OaHaij666/alonabot-plugin-group-activity/v0.13.0/icon.webp",
+      "release_url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/tag/v0.13.0",
+      "published_at": "2026-12-28T08:16:50Z",
       "assets": [
         {
-          "name": "alonabot-plugin-group-activity-0.12.0-darwin-amd64.tar.gz",
+          "name": "alonabot-plugin-group-activity-0.13.0-darwin-amd64.tar.gz",
           "os": "darwin",
           "arch": "amd64",
-          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-darwin-amd64.tar.gz",
-          "size": 20528783,
-          "sha256": "aa51e1898bd84879f9bfd95e99b43e69536647fd12188abb73262f21d26d8712"
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.13.0/alonabot-plugin-group-activity-0.13.0-darwin-amd64.tar.gz",
+          "size": 12152672,
+          "sha256": "d36c4e40c0efe8b772a8143cbaaa65f8ffcebd761497a1140980a41fa50e271c"
         },
         {
-          "name": "alonabot-plugin-group-activity-0.12.0-darwin-arm64.tar.gz",
+          "name": "alonabot-plugin-group-activity-0.13.0-darwin-arm64.tar.gz",
           "os": "darwin",
           "arch": "arm64",
-          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-darwin-arm64.tar.gz",
-          "size": 19710365,
-          "sha256": "900f4d08f7a9e783d604c7088fbb6d68b97fa929bea631369443aaced51bf4e0"
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.13.0/alonabot-plugin-group-activity-0.13.0-darwin-arm64.tar.gz",
+          "size": 11672401,
+          "sha256": "59cb17b7e06e03295fb9c67b72abd063404c2355435f44d51e16f1e98a69655f"
         },
         {
-          "name": "alonabot-plugin-group-activity-0.12.0-linux-amd64.tar.gz",
+          "name": "alonabot-plugin-group-activity-0.13.0-linux-amd64.tar.gz",
           "os": "linux",
           "arch": "amd64",
-          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-linux-amd64.tar.gz",
-          "size": 20219588,
-          "sha256": "21244ee45e114ba925de80a3a2248bad07412fb5bb6bebba241bb86e72f5df5d"
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.13.0/alonabot-plugin-group-activity-0.13.0-linux-amd64.tar.gz",
+          "size": 12117585,
+          "sha256": "f21d98f5f046857ec025feb2ce3af2f763dd1d3e160343cef742d22cecf78ccf"
         },
         {
-          "name": "alonabot-plugin-group-activity-0.12.0-linux-arm64.tar.gz",
+          "name": "alonabot-plugin-group-activity-0.13.0-linux-arm64.tar.gz",
           "os": "linux",
           "arch": "arm64",
-          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-linux-arm64.tar.gz",
-          "size": 19026038,
-          "sha256": "aaa51b6cc74ddcc3d599ff35cc13c86a6342d7ccf1573be1ee15610723264e3a"
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.13.0/alonabot-plugin-group-activity-0.13.0-linux-arm64.tar.gz",
+          "size": 11410543,
+          "sha256": "f1a054a7d7efb8cb8250805f21fd6d7843045792770a37ebff2a7114920cc85e"
         },
         {
-          "name": "alonabot-plugin-group-activity-0.12.0-windows-amd64.tar.gz",
+          "name": "alonabot-plugin-group-activity-0.13.0-windows-amd64.tar.gz",
           "os": "windows",
           "arch": "amd64",
-          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.12.0/alonabot-plugin-group-activity-0.12.0-windows-amd64.tar.gz",
-          "size": 20385033,
-          "sha256": "49962e8cd77294fce2b87a144c3779e00091b6717377d5a78831438b917c9219"
+          "url": "https://github.com/OaHaij666/alonabot-plugin-group-activity/releases/download/v0.13.0/alonabot-plugin-group-activity-0.13.0-windows-amd64.tar.gz",
+          "size": 12241962,
+          "sha256": "8eaaf595570c2758617689e47c12d21991e512babde38fa136942de3ca6c57f4"
         }
       ]
     },
