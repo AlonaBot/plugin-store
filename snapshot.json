@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-28T11:31:58Z",
+  "generated_at": "2026-12-29T02:37:43Z",
   "items": [
     {
       "repo": "AlonaBot/alonabot-webui",
@@ -777,6 +777,65 @@
           "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.2.0/alonabot-plugin-websearch-0.2.0-windows-amd64.tar.gz",
           "size": 5041581,
           "sha256": "3fa3f3ce7e898c0c7efa8d56e1def592f08878f944fbe56f3f965bfa4d974ec5"
+        }
+      ]
+    },
+    {
+      "repo": "shitianyaa/alonabot-plugin-pixiv",
+      "role": "plugin",
+      "tags": [
+        "娱乐",
+        "pixiv",
+        "图片"
+      ],
+      "id": "alonabot-plugin-pixiv",
+      "name": "画境拾珍",
+      "description": "Pixiv 与 Lolicon 双图源取图，支持搜图、指定作品、榜单、画师、关联推荐及 Agent 工具。",
+      "version": "0.2.0",
+      "author": "Sham1k0",
+      "stars": 0,
+      "release_url": "https://github.com/shitianyaa/alonabot-plugin-pixiv/releases/tag/v0.2.0",
+      "published_at": "2026-12-26T09:50:25Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-pixiv-0.2.0-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-pixiv/releases/download/v0.2.0/alonabot-plugin-pixiv-0.2.0-darwin-amd64.tar.gz",
+          "size": 6376889,
+          "sha256": "74a1039421b4f97ec77af8c8c68191d6588ab228a959938bf00ddf349b7a13f7"
+        },
+        {
+          "name": "alonabot-plugin-pixiv-0.2.0-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-pixiv/releases/download/v0.2.0/alonabot-plugin-pixiv-0.2.0-darwin-arm64.tar.gz",
+          "size": 5969306,
+          "sha256": "921e193aba1d8cd37f8dec5369cfa8b56945de2f9733ff3d9bec5e46f0c8d896"
+        },
+        {
+          "name": "alonabot-plugin-pixiv-0.2.0-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-pixiv/releases/download/v0.2.0/alonabot-plugin-pixiv-0.2.0-linux-amd64.tar.gz",
+          "size": 6274956,
+          "sha256": "2bf2ee2cfae884560263ab56a61f14f3b2c2c58c5feb886e213506a7a5eeee02"
+        },
+        {
+          "name": "alonabot-plugin-pixiv-0.2.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-pixiv/releases/download/v0.2.0/alonabot-plugin-pixiv-0.2.0-linux-arm64.tar.gz",
+          "size": 5763865,
+          "sha256": "f3db6e5b7ec82f4ccacf0237c373d781149c3d65f636d4e99bf3b801483ed0c9"
+        },
+        {
+          "name": "alonabot-plugin-pixiv-0.2.0-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-pixiv/releases/download/v0.2.0/alonabot-plugin-pixiv-0.2.0-windows-amd64.tar.gz",
+          "size": 6427152,
+          "sha256": "8557de8eec65e390a75fb29eab5f71917a7475c8f06ec098722bccf6748f234c"
         }
       ]
     }
