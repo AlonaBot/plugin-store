@@ -23,7 +23,7 @@ function api(path, method = 'GET', body) {
 const bot = 'github-actions[bot]';
 const key = (repo) => repo.toLowerCase();
 const errorMessages = {
-  'Invalid owner/repo': '仓库格式无效，请使用 owner/name / Invalid owner/repo format',
+  'Invalid owner/repo': '请填写 owner/name 或 GitHub 仓库地址 / Enter owner/name or a GitHub repository URL',
   'Missing repository': '缺少仓库地址 / Missing repository',
   'Already listed': '组件已收录 / Already listed',
   'Not listed': '组件未收录 / Not listed',
@@ -46,9 +46,21 @@ export function formatError(error) {
   if (errorMessages[message]) return errorMessages[message];
   if (message.startsWith('Duplicate component ID: ')) {
     const id = message.slice('Duplicate component ID: '.length);
-    return `组件 ID 冲突（\`${id}\`）/ Duplicate component ID (\`${id}\`)`;
+    return `组件 ID 冲突（\`${id}\`） / Duplicate component ID (\`${id}\`)`;
   }
   return message;
+}
+
+function normalizeRepository(input) {
+  let value = input.trim();
+  const scp = /^git@github\.com:(.+)$/i.exec(value);
+  if (scp) value = scp[1];
+  else {
+    const address = /^(?:(?:https?|git\+https|ssh):\/\/)?(?:git@)?(?:www\.)?github\.com(?:\/|$)(.*)$/i.exec(value);
+    if (address) value = address[1];
+    else if (!/^[^/]+\/[^/]+(?:\?.*)?(?:#.*)?$/.test(value)) return value;
+  }
+  return value.split(/[?#]/, 1)[0].replace(/\/+$/, '').replace(/\.git$/i, '');
 }
 
 export function parse(body) {
@@ -62,8 +74,9 @@ export function parse(body) {
         return [name.trim(), lines.join('\n').trim()];
       }),
   );
-  const repo = fields.get('仓库 / Repository');
-  if (!repo) return;
+  const input = fields.get('仓库 / Repository');
+  if (!input) return;
+  const repo = normalizeRepository(input);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || repo.split('/').some((x) => ['.', '..'].includes(x)))
     throw Error('Invalid owner/repo');
   const reason = fields.get('下架原因 / Reason');
@@ -102,7 +115,7 @@ export function change(index, request) {
 function review(request, index) {
   if (request.reason) {
     const next = change(index, request);
-    return { next, summary: `下架申请 / Removal request：\`${request.repo}\`` };
+    return { next, summary: `**下架申请 / Removal request**\n\n\`${request.repo}\`` };
   }
   if (index.plugins.some((p) => key(p.repo) === key(request.repo))) throw Error('Already listed');
   run('go', 'run', './cmd/storegen', '-inspect', request.repo, '-out', 'review.json');
@@ -116,7 +129,7 @@ function review(request, index) {
   return {
     next,
     summary: [
-      `预检通过 / Preflight passed：\`${item.repo}\`（\`${item.id}\` · \`${item.role}\` · \`${item.version}\`）`,
+      `**预检通过 / Preflight passed**\n\n\`${item.repo}\`（\`${item.id}\` · \`${item.role}\` · \`${item.version}\`）`,
       `<details>\n<summary>已校验 ${count} 个平台包 / ${count} platform ${count === 1 ? 'archive' : 'archives'} verified</summary>\n\n${assets}\n</details>`,
     ].join('\n\n'),
   };
@@ -242,17 +255,15 @@ function main() {
       const title = `feat(index): ${request.reason ? '下架' : '收录'}组件 ${request.repo}`;
       if (pr) refresh(pr, next, title);
       else pr = open(n, next, title);
-      report(n, `${summary}\n\n等待维护者合并 / Waiting for a maintainer to merge：#${pr.number}`);
+      report(n, `${summary}\n\n等待维护者合并 #${pr.number} / Awaiting maintainer merge of #${pr.number}`);
     } catch (error) {
       const detail = formatError(error);
-      const failure = detail.includes('\n')
-        ? `检查未通过 / Check failed：\n\n    ${detail.replaceAll('\n', '\n    ')}`
-        : `检查未通过 / Check failed：${detail}`;
+      const reason = detail.includes('\n') ? '    ' + detail.replaceAll('\n', '\n    ') : detail;
       report(
         n,
-        `${failure}\n\n` +
-          '修改本 Issue 会自动重检；若更新了 Release，请回复 `/recheck`。\n' +
-          'Edit this issue to recheck automatically, or comment `/recheck` after updating the Release.',
+        `**检查未通过 / Check failed**\n\n${reason}\n\n` +
+          '修改此 Issue 后会自动重检。 / Editing this issue triggers a new check.\n\n' +
+          '更新 Release 后，请回复 `/recheck`。 / After updating the release, comment `/recheck`.',
       );
       console.error(error);
       process.exitCode = 1;

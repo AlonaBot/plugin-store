@@ -9,7 +9,7 @@ body:
     attributes:
       label: 仓库 / Repository
       description: 已发布正式 Release 的公开仓库 / Public repository with a published Release
-      placeholder: owner/name
+      placeholder: owner/name 或 https://github.com/owner/name
     validations:
       required: true
   - type: input

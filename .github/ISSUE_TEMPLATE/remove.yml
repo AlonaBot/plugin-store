@@ -9,7 +9,7 @@ body:
     attributes:
       label: 仓库 / Repository
       description: 已收录组件的仓库 / Repository of the listed component
-      placeholder: owner/name
+      placeholder: owner/name 或 https://github.com/owner/name
     validations:
       required: true
   - type: textarea
