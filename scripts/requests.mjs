@@ -23,7 +23,7 @@ function api(path, method = 'GET', body) {
 const bot = 'github-actions[bot]';
 const key = (repo) => repo.toLowerCase();
 const errorMessages = {
-  'Invalid owner/repo': '仓库格式无效，请使用 owner/name / Invalid owner/repo format',
+  'Invalid owner/repo': '请填写 owner/name 或 GitHub 仓库地址 / Enter owner/name or a GitHub repository URL',
   'Missing repository': '缺少仓库地址 / Missing repository',
   'Already listed': '组件已收录 / Already listed',
   'Not listed': '组件未收录 / Not listed',
@@ -62,8 +62,9 @@ export function parse(body) {
         return [name.trim(), lines.join('\n').trim()];
       }),
   );
-  const repo = fields.get('仓库 / Repository');
-  if (!repo) return;
+  const input = fields.get('仓库 / Repository');
+  if (!input) return;
+  const repo = input.replace(/^https?:\/\/(?:www\.)?github\.com\/(.+?)(?:\.git)?\/?$/i, '$1');
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || repo.split('/').some((x) => ['.', '..'].includes(x)))
     throw Error('Invalid owner/repo');
   const reason = fields.get('下架原因 / Reason');

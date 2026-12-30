@@ -75,3 +75,11 @@ test('仓库连续 404、恢复、归档和限流', async (t) => {
   }
   await assert.rejects(inspect('Alice/demo', 2), /429/);
 });
+
+test('收录和下架申请将 GitHub 地址转换为索引仓库名', () => {
+  const parseRepo = (url) => parse(`### 仓库 / Repository\n${url}`);
+  assert.deepEqual(parseRepo('https://github.com/A/p'), { repo: 'A/p', tags: [] });
+  assert.deepEqual(parseRepo('http://www.github.com/A/p.git/\n### 下架原因 / Reason\nretired'), { repo: 'A/p', reason: 'retired' });
+  for (const url of ['https://example.com/A/p', 'https://github.com/../p', 'https://github.com/A/p/issues'])
+    assert.throws(() => parseRepo(url), /Invalid owner\/repo/);
+});
