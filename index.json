@@ -70,6 +70,11 @@
       "repo": "shitianyaa/alonabot-plugin-pixiv",
       "role": "plugin",
       "tags": ["娱乐", "pixiv", "图片"]
+    },
+    {
+      "repo": "shitianyaa/alonabot-plugin-nitter",
+      "role": "plugin",
+      "tags": ["推特", "推文", "订阅"]
     }
   ]
 }
