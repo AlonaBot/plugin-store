@@ -51,6 +51,18 @@ export function formatError(error) {
   return message;
 }
 
+function normalizeRepository(input) {
+  let value = input.trim();
+  const scp = /^git@github\.com:(.+)$/i.exec(value);
+  if (scp) value = scp[1];
+  else {
+    const address = /^(?:(?:https?|git\+https|ssh):\/\/)?(?:git@)?(?:www\.)?github\.com(?:\/|$)(.*)$/i.exec(value);
+    if (address) value = address[1];
+    else if (!/^[^/]+\/[^/]+(?:\?.*)?(?:#.*)?$/.test(value)) return value;
+  }
+  return value.split(/[?#]/, 1)[0].replace(/\/+$/, '').replace(/\.git$/i, '');
+}
+
 export function parse(body) {
   const fields = new Map(
     body
@@ -64,7 +76,7 @@ export function parse(body) {
   );
   const input = fields.get('仓库 / Repository');
   if (!input) return;
-  const repo = input.replace(/^https?:\/\/(?:www\.)?github\.com\/(.+?)(?:\.git)?\/?$/i, '$1');
+  const repo = normalizeRepository(input);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || repo.split('/').some((x) => ['.', '..'].includes(x)))
     throw Error('Invalid owner/repo');
   const reason = fields.get('下架原因 / Reason');
