@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-29T15:40:28Z",
+  "generated_at": "2026-12-30T09:21:44Z",
   "items": [
     {
       "repo": "AlonaBot/alonabot-webui",
@@ -553,51 +553,51 @@
       "id": "alonabot-plugin-rss",
       "name": "RSS",
       "description": "RSS subscriptions and media delivery / RSS 订阅与媒体推送",
-      "version": "0.3.0",
+      "version": "0.5.0",
       "author": "FlanChanXwO",
       "stars": 0,
-      "release_url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/tag/v0.3.0",
-      "published_at": "2026-12-29T14:53:54Z",
+      "release_url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/tag/v0.5.0",
+      "published_at": "2026-12-30T08:29:45Z",
       "assets": [
         {
-          "name": "alonabot-plugin-rss-0.3.0-darwin-amd64.tar.gz",
+          "name": "alonabot-plugin-rss-0.5.0-darwin-amd64.tar.gz",
           "os": "darwin",
           "arch": "amd64",
-          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.3.0/alonabot-plugin-rss-0.3.0-darwin-amd64.tar.gz",
-          "size": 9977380,
-          "sha256": "704bf3af91b792413284717bd989cd9be2e7d527a50152a61f70bd8a5cdbcc37"
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.5.0/alonabot-plugin-rss-0.5.0-darwin-amd64.tar.gz",
+          "size": 10001796,
+          "sha256": "835387c8356f3be409df904276ece3a39db229c7b396d6c3f2666c9bc67e84f6"
         },
         {
-          "name": "alonabot-plugin-rss-0.3.0-darwin-arm64.tar.gz",
+          "name": "alonabot-plugin-rss-0.5.0-darwin-arm64.tar.gz",
           "os": "darwin",
           "arch": "arm64",
-          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.3.0/alonabot-plugin-rss-0.3.0-darwin-arm64.tar.gz",
-          "size": 9392479,
-          "sha256": "f0e5687f3a33d79f674c70434b9128b588b5b69951755be2653d5c0ade4c77b3"
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.5.0/alonabot-plugin-rss-0.5.0-darwin-arm64.tar.gz",
+          "size": 9394108,
+          "sha256": "d16f6b85cf21c072d6f4efe8d289cfe1a5976a9c7e8a1d24e8b4a1cd5f04b2fd"
         },
         {
-          "name": "alonabot-plugin-rss-0.3.0-linux-amd64.tar.gz",
+          "name": "alonabot-plugin-rss-0.5.0-linux-amd64.tar.gz",
           "os": "linux",
           "arch": "amd64",
-          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.3.0/alonabot-plugin-rss-0.3.0-linux-amd64.tar.gz",
-          "size": 9908063,
-          "sha256": "43bc57c877516026b6bdc65ea88996e69932454ba578e3e8f9a1681027923a75"
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.5.0/alonabot-plugin-rss-0.5.0-linux-amd64.tar.gz",
+          "size": 9915463,
+          "sha256": "69399cce3469d7dd05ad643d619039a9dc96454b94de0e0ecbca23eb1f9b2333"
         },
         {
-          "name": "alonabot-plugin-rss-0.3.0-linux-arm64.tar.gz",
+          "name": "alonabot-plugin-rss-0.5.0-linux-arm64.tar.gz",
           "os": "linux",
           "arch": "arm64",
-          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.3.0/alonabot-plugin-rss-0.3.0-linux-arm64.tar.gz",
-          "size": 9119233,
-          "sha256": "36b255ea319ac9e90f472ad52d12a5bbc11cb4c18170d69d81adcfc13bef2805"
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.5.0/alonabot-plugin-rss-0.5.0-linux-arm64.tar.gz",
+          "size": 9158226,
+          "sha256": "b9c470bcd38ee89abc3241769760cdd520694501e041622c2e06447a7ce6d5e9"
         },
         {
-          "name": "alonabot-plugin-rss-0.3.0-windows-amd64.tar.gz",
+          "name": "alonabot-plugin-rss-0.5.0-windows-amd64.tar.gz",
           "os": "windows",
           "arch": "amd64",
-          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.3.0/alonabot-plugin-rss-0.3.0-windows-amd64.tar.gz",
-          "size": 10059900,
-          "sha256": "34ce59431200251e2441f79b25f4640a0dbff1f39cf510ce9f24b76aebd01d93"
+          "url": "https://github.com/FlanChanXwO/alonabot-plugin-rss/releases/download/v0.5.0/alonabot-plugin-rss-0.5.0-windows-amd64.tar.gz",
+          "size": 10037878,
+          "sha256": "e7f13550d57030954906b774cd3c97dc2c0681625243bd5eb9de11d4d55f8b46"
         }
       ]
     },
