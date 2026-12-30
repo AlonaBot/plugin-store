@@ -46,7 +46,7 @@ export function formatError(error) {
   if (errorMessages[message]) return errorMessages[message];
   if (message.startsWith('Duplicate component ID: ')) {
     const id = message.slice('Duplicate component ID: '.length);
-    return `组件 ID 冲突（\`${id}\`）/ Duplicate component ID (\`${id}\`)`;
+    return `组件 ID 冲突（\`${id}\`） / Duplicate component ID (\`${id}\`)`;
   }
   return message;
 }
@@ -115,7 +115,7 @@ export function change(index, request) {
 function review(request, index) {
   if (request.reason) {
     const next = change(index, request);
-    return { next, summary: `下架申请 / Removal request：\`${request.repo}\`` };
+    return { next, summary: `**下架申请 / Removal request**\n\n\`${request.repo}\`` };
   }
   if (index.plugins.some((p) => key(p.repo) === key(request.repo))) throw Error('Already listed');
   run('go', 'run', './cmd/storegen', '-inspect', request.repo, '-out', 'review.json');
@@ -129,7 +129,7 @@ function review(request, index) {
   return {
     next,
     summary: [
-      `预检通过 / Preflight passed：\`${item.repo}\`（\`${item.id}\` · \`${item.role}\` · \`${item.version}\`）`,
+      `**预检通过 / Preflight passed**\n\n\`${item.repo}\`（\`${item.id}\` · \`${item.role}\` · \`${item.version}\`）`,
       `<details>\n<summary>已校验 ${count} 个平台包 / ${count} platform ${count === 1 ? 'archive' : 'archives'} verified</summary>\n\n${assets}\n</details>`,
     ].join('\n\n'),
   };
@@ -255,17 +255,15 @@ function main() {
       const title = `feat(index): ${request.reason ? '下架' : '收录'}组件 ${request.repo}`;
       if (pr) refresh(pr, next, title);
       else pr = open(n, next, title);
-      report(n, `${summary}\n\n等待维护者合并 / Waiting for a maintainer to merge：#${pr.number}`);
+      report(n, `${summary}\n\n等待维护者合并 #${pr.number} / Awaiting maintainer merge of #${pr.number}`);
     } catch (error) {
       const detail = formatError(error);
-      const failure = detail.includes('\n')
-        ? `检查未通过 / Check failed：\n\n    ${detail.replaceAll('\n', '\n    ')}`
-        : `检查未通过 / Check failed：${detail}`;
+      const reason = detail.includes('\n') ? '    ' + detail.replaceAll('\n', '\n    ') : detail;
       report(
         n,
-        `${failure}\n\n` +
-          '修改本 Issue 会自动重检；若更新了 Release，请回复 `/recheck`。\n' +
-          'Edit this issue to recheck automatically, or comment `/recheck` after updating the Release.',
+        `**检查未通过 / Check failed**\n\n${reason}\n\n` +
+          '修改此 Issue 后会自动重检。 / Editing this issue triggers a new check.\n\n' +
+          '更新 Release 后，请回复 `/recheck`。 / After updating the release, comment `/recheck`.',
       );
       console.error(error);
       process.exitCode = 1;

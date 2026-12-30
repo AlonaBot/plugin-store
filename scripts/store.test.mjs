@@ -48,7 +48,7 @@ test('失败提示格式化为精简双语并隐藏内部命令行', () => {
   assert.equal(formatError(Error('Already listed')), '组件已收录 / Already listed');
   assert.equal(
     formatError(Error('Duplicate component ID: demo')),
-    '组件 ID 冲突（`demo`）/ Duplicate component ID (`demo`)',
+    '组件 ID 冲突（`demo`） / Duplicate component ID (`demo`)',
   );
   assert.equal(
     formatError({
@@ -78,7 +78,8 @@ test('仓库连续 404、恢复、归档和限流', async (t) => {
 
 test('收录和下架申请将 GitHub 地址转换为索引仓库名', () => {
   const parseRepo = (url) => parse(`### 仓库 / Repository\n${url}`);
-  assert.deepEqual(parseRepo('https://github.com/A/p'), { repo: 'A/p', tags: [] });
+  for (const url of ['https://github.com/A/p', 'git@github.com:A/p.git', 'ssh://git@github.com/A/p?tab=readme#top'])
+    assert.deepEqual(parseRepo(url), { repo: 'A/p', tags: [] });
   assert.deepEqual(parseRepo('http://www.github.com/A/p.git/\n### 下架原因 / Reason\nretired'), { repo: 'A/p', reason: 'retired' });
   for (const url of ['https://example.com/A/p', 'https://github.com/../p', 'https://github.com/A/p/issues'])
     assert.throws(() => parseRepo(url), /Invalid owner\/repo/);
