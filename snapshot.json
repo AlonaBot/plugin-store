@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-30T09:21:44Z",
+  "generated_at": "2026-12-30T11:50:17Z",
   "items": [
     {
       "repo": "AlonaBot/alonabot-webui",
@@ -836,6 +836,65 @@
           "url": "https://github.com/shitianyaa/alonabot-plugin-pixiv/releases/download/v0.2.1/alonabot-plugin-pixiv-0.2.1-windows-amd64.tar.gz",
           "size": 6442254,
           "sha256": "77c2e067b1b5603c093d344b6ae6235fdc4a346bbe68e4a9416d6393433eccd3"
+        }
+      ]
+    },
+    {
+      "repo": "shitianyaa/alonabot-plugin-nitter",
+      "role": "plugin",
+      "tags": [
+        "推特",
+        "推文",
+        "订阅"
+      ],
+      "id": "alonabot-plugin-nitter",
+      "name": "Nitter Tweets",
+      "description": "Fetch public X/Twitter posts via FxTwitter, VxTwitter, or self-hosted Nitter/Shitter instances, with link preview, media, translation, and scheduled blogger/list subscriptions.",
+      "version": "0.1.1",
+      "author": "shitianyaa",
+      "stars": 0,
+      "release_url": "https://github.com/shitianyaa/alonabot-plugin-nitter/releases/tag/v0.1.1",
+      "published_at": "2026-12-30T10:42:16Z",
+      "assets": [
+        {
+          "name": "alonabot-plugin-nitter-0.1.1-darwin-amd64.tar.gz",
+          "os": "darwin",
+          "arch": "amd64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-nitter/releases/download/v0.1.1/alonabot-plugin-nitter-0.1.1-darwin-amd64.tar.gz",
+          "size": 7580364,
+          "sha256": "29c9703015ff0e714cf4da38d1cc5dddac8c75a36b6cf53745d919166ce4870d"
+        },
+        {
+          "name": "alonabot-plugin-nitter-0.1.1-darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-nitter/releases/download/v0.1.1/alonabot-plugin-nitter-0.1.1-darwin-arm64.tar.gz",
+          "size": 7181924,
+          "sha256": "9633737f83e04b6c336ec948be88e978b9abbbac1d97f2c22283d15430e9d4f4"
+        },
+        {
+          "name": "alonabot-plugin-nitter-0.1.1-linux-amd64.tar.gz",
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-nitter/releases/download/v0.1.1/alonabot-plugin-nitter-0.1.1-linux-amd64.tar.gz",
+          "size": 7561566,
+          "sha256": "145153b846d6f7e158a3ad682d8ed640a4e565460df323549230d7e1a6dff961"
+        },
+        {
+          "name": "alonabot-plugin-nitter-0.1.1-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-nitter/releases/download/v0.1.1/alonabot-plugin-nitter-0.1.1-linux-arm64.tar.gz",
+          "size": 6989959,
+          "sha256": "19aa2a98f7fda6196947e672f57a9591bfe90430edbc64ab31f42b7a887d09d4"
+        },
+        {
+          "name": "alonabot-plugin-nitter-0.1.1-windows-amd64.tar.gz",
+          "os": "windows",
+          "arch": "amd64",
+          "url": "https://github.com/shitianyaa/alonabot-plugin-nitter/releases/download/v0.1.1/alonabot-plugin-nitter-0.1.1-windows-amd64.tar.gz",
+          "size": 7621975,
+          "sha256": "8121ecd75b03895da350014396a2f4c7a71662024a19a0abb017d3ac1898cb96"
         }
       ]
     }
