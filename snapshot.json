@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-30T11:50:17Z",
+  "generated_at": "2026-12-31T06:23:37Z",
   "items": [
     {
       "repo": "AlonaBot/alonabot-webui",
@@ -731,52 +731,52 @@
       "id": "alonabot-plugin-websearch",
       "name": "Web Search",
       "description": "Web search for AI agents with multiple providers and source citations",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "author": "AlonaBot",
       "stars": 0,
-      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-plugin-websearch/v0.3.0/assets/icons/websearch.svg",
-      "release_url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/tag/v0.3.0",
-      "published_at": "2026-12-29T13:41:15Z",
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-plugin-websearch/v0.4.0/assets/icons/websearch.svg",
+      "release_url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/tag/v0.4.0",
+      "published_at": "2026-12-30T04:58:45Z",
       "assets": [
         {
-          "name": "alonabot-plugin-websearch-0.3.0-darwin-amd64.tar.gz",
+          "name": "alonabot-plugin-websearch-0.4.0-darwin-amd64.tar.gz",
           "os": "darwin",
           "arch": "amd64",
-          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.3.0/alonabot-plugin-websearch-0.3.0-darwin-amd64.tar.gz",
-          "size": 5010472,
-          "sha256": "b160c94a52149c337373cb5863e456147cd116332216d976beb73c3854f47571"
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.4.0/alonabot-plugin-websearch-0.4.0-darwin-amd64.tar.gz",
+          "size": 5014874,
+          "sha256": "1cfa9f26087af0ed66990e3630b9f978c6cc2b696b6d1983195ea6ee80cb7863"
         },
         {
-          "name": "alonabot-plugin-websearch-0.3.0-darwin-arm64.tar.gz",
+          "name": "alonabot-plugin-websearch-0.4.0-darwin-arm64.tar.gz",
           "os": "darwin",
           "arch": "arm64",
-          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.3.0/alonabot-plugin-websearch-0.3.0-darwin-arm64.tar.gz",
-          "size": 4645729,
-          "sha256": "893c41aefa191ab32c7780ef85049b1e93237916036813fbd6b9cd17afcc8325"
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.4.0/alonabot-plugin-websearch-0.4.0-darwin-arm64.tar.gz",
+          "size": 4648078,
+          "sha256": "7a2995a73a033f97350de4a1ad61c916f56b82003656c35801a304b3fa7456b9"
         },
         {
-          "name": "alonabot-plugin-websearch-0.3.0-linux-amd64.tar.gz",
+          "name": "alonabot-plugin-websearch-0.4.0-linux-amd64.tar.gz",
           "os": "linux",
           "arch": "amd64",
-          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.3.0/alonabot-plugin-websearch-0.3.0-linux-amd64.tar.gz",
-          "size": 4916592,
-          "sha256": "f1762228beb75d824a8cf5a5696bafa132e86ec5b64c51fb677ef4007b5761ba"
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.4.0/alonabot-plugin-websearch-0.4.0-linux-amd64.tar.gz",
+          "size": 4919077,
+          "sha256": "6cfa6b41fd161300f0c69b11145b1e76b55e4adf57754fb5582c6785975b89b3"
         },
         {
-          "name": "alonabot-plugin-websearch-0.3.0-linux-arm64.tar.gz",
+          "name": "alonabot-plugin-websearch-0.4.0-linux-arm64.tar.gz",
           "os": "linux",
           "arch": "arm64",
-          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.3.0/alonabot-plugin-websearch-0.3.0-linux-arm64.tar.gz",
-          "size": 4455749,
-          "sha256": "e54c8b012288e901c029e73304c4de8eb6a2fcfe5eb8ff3b162882440f5df316"
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.4.0/alonabot-plugin-websearch-0.4.0-linux-arm64.tar.gz",
+          "size": 4458136,
+          "sha256": "8e7899820ff785c7032b858c97d06cf82909aadaac80e959cabe03831263e4bd"
         },
         {
-          "name": "alonabot-plugin-websearch-0.3.0-windows-amd64.tar.gz",
+          "name": "alonabot-plugin-websearch-0.4.0-windows-amd64.tar.gz",
           "os": "windows",
           "arch": "amd64",
-          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.3.0/alonabot-plugin-websearch-0.3.0-windows-amd64.tar.gz",
-          "size": 5061651,
-          "sha256": "bb004df43595e12ecb8bfc4a8e22a03fabe096bc214826945ee735b6275ffd58"
+          "url": "https://github.com/AlonaBot/alonabot-plugin-websearch/releases/download/v0.4.0/alonabot-plugin-websearch-0.4.0-windows-amd64.tar.gz",
+          "size": 5064606,
+          "sha256": "c3c0e5d34ee4862dc1614e2cdc4affea1e60e2acd67bfb81b8a379d1ac1b856e"
         }
       ]
     },
