@@ -58,6 +58,8 @@ fs.writeFileSync('state',JSON.stringify(state));console.log(JSON.stringify(out))
     execFileSync(process.execPath, [resolve('scripts/requests.mjs')], {
       cwd,
       env: {
+        HOME: process.env.HOME,
+        GOMODCACHE: process.env.GOMODCACHE,
         PATH: cwd + ':' + process.env.PATH,
         GITHUB_REPOSITORY: 'test/store',
         GITHUB_EVENT_PATH: cwd + '/event',

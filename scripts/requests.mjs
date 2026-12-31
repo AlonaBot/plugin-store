@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { validRepository } from './repository.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
 const base = 'repos/' + process.env.GITHUB_REPOSITORY;
@@ -51,17 +52,12 @@ export function formatError(error) {
   return message;
 }
 
-function normalizeRepository(input) {
-  let value = input.trim();
-  const scp = /^git@github\.com:(.+)$/i.exec(value);
-  if (scp) value = scp[1];
-  else {
-    const address = /^(?:(?:https?|git\+https|ssh):\/\/)?(?:git@)?(?:www\.)?github\.com(?:\/|$)(.*)$/i.exec(value);
-    if (address) value = address[1];
-    else if (!/^[^/]+\/[^/]+(?:\?.*)?(?:#.*)?$/.test(value)) return value;
-  }
-  return value.split(/[?#]/, 1)[0].replace(/\/+$/, '').replace(/\.git$/i, '');
-}
+// 从 go.mod 选定的 Core 版本读取同一份仓库地址规则。
+const releaseDir = execFileSync('go', ['list', '-f', '{{.Dir}}', 'github.com/AlonaBot/AlonaBot/contracts/release'], {
+  cwd: import.meta.dirname,
+  encoding: 'utf8',
+}).trim();
+const repositoryAddress = new RegExp(readFileSync(`${releaseDir}/repository.txt`, 'utf8').trim(), 'i');
 
 export function parse(body) {
   const fields = new Map(
@@ -76,9 +72,8 @@ export function parse(body) {
   );
   const input = fields.get('仓库 / Repository');
   if (!input) return;
-  const repo = normalizeRepository(input);
-  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || repo.split('/').some((x) => ['.', '..'].includes(x)))
-    throw Error('Invalid owner/repo');
+  const repo = repositoryAddress.exec(input)?.[1];
+  if (!validRepository(repo)) throw Error('Invalid owner/repo');
   const reason = fields.get('下架原因 / Reason');
   if (reason) return { repo, reason };
   const tags = (fields.get('标签 / Tags') || '')
