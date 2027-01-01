@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-31T15:18:54Z",
+  "generated_at": "2027-01-01T02:45:29Z",
   "items": [
     {
       "repo": "AlonaBot/alonabot-webui",
@@ -135,52 +135,52 @@
       "id": "alonabot-adapter-qq",
       "name": "QQ",
       "description": "Official QQ Bot API adapter with messaging, media and buttons",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "author": "AlonaBot",
       "stars": 0,
-      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-adapter-qq/v0.3.1/assets/qq.png",
-      "release_url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/tag/v0.3.1",
-      "published_at": "2026-12-29T14:41:36Z",
+      "icon_url": "https://raw.githubusercontent.com/AlonaBot/alonabot-adapter-qq/v0.3.2/assets/qq.png",
+      "release_url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/tag/v0.3.2",
+      "published_at": "2026-12-31T01:06:00Z",
       "assets": [
         {
-          "name": "alonabot-adapter-qq-0.3.1-darwin-amd64.tar.gz",
+          "name": "alonabot-adapter-qq-0.3.2-darwin-amd64.tar.gz",
           "os": "darwin",
           "arch": "amd64",
-          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.1/alonabot-adapter-qq-0.3.1-darwin-amd64.tar.gz",
-          "size": 5585235,
-          "sha256": "a8fdaf7a30fba73f4f4d093833eef9f673bbaf731ca95dea19de8a457d1fa1c0"
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.2/alonabot-adapter-qq-0.3.2-darwin-amd64.tar.gz",
+          "size": 5585708,
+          "sha256": "6aa29663171a6493e06bce759b599bc6ad20c1a33a9906abf96f8872e43c34b1"
         },
         {
-          "name": "alonabot-adapter-qq-0.3.1-darwin-arm64.tar.gz",
+          "name": "alonabot-adapter-qq-0.3.2-darwin-arm64.tar.gz",
           "os": "darwin",
           "arch": "arm64",
-          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.1/alonabot-adapter-qq-0.3.1-darwin-arm64.tar.gz",
-          "size": 5172332,
-          "sha256": "1d55ba8eb64384fa94f9be20775de61db8cea766ea98a7a07c9d50cda3938bb0"
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.2/alonabot-adapter-qq-0.3.2-darwin-arm64.tar.gz",
+          "size": 5174478,
+          "sha256": "38593075c906a855786a10afa1870f67992b44543afaf205b04b70cf0c2247dc"
         },
         {
-          "name": "alonabot-adapter-qq-0.3.1-linux-amd64.tar.gz",
+          "name": "alonabot-adapter-qq-0.3.2-linux-amd64.tar.gz",
           "os": "linux",
           "arch": "amd64",
-          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.1/alonabot-adapter-qq-0.3.1-linux-amd64.tar.gz",
-          "size": 5482885,
-          "sha256": "e6f7d5564815993b38c81b38ff78711b50242dc7649e2c6d71a5cadc6929843f"
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.2/alonabot-adapter-qq-0.3.2-linux-amd64.tar.gz",
+          "size": 5482945,
+          "sha256": "a7421c72c9b715c863ff20fba5265fb01be2e6d3e0efe24b417d587f32ced947"
         },
         {
-          "name": "alonabot-adapter-qq-0.3.1-linux-arm64.tar.gz",
+          "name": "alonabot-adapter-qq-0.3.2-linux-arm64.tar.gz",
           "os": "linux",
           "arch": "arm64",
-          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.1/alonabot-adapter-qq-0.3.1-linux-arm64.tar.gz",
-          "size": 4963135,
-          "sha256": "d2210f2e6f81df3d9fb36d6a64c5b777837eebcb1f873ddcbfc9d9fa5d095601"
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.2/alonabot-adapter-qq-0.3.2-linux-arm64.tar.gz",
+          "size": 4967355,
+          "sha256": "64f2d7018a2b93f6f370996f7c6b3deccb25581edf4e4b95ef60637578021fbe"
         },
         {
-          "name": "alonabot-adapter-qq-0.3.1-windows-amd64.tar.gz",
+          "name": "alonabot-adapter-qq-0.3.2-windows-amd64.tar.gz",
           "os": "windows",
           "arch": "amd64",
-          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.1/alonabot-adapter-qq-0.3.1-windows-amd64.tar.gz",
-          "size": 5635655,
-          "sha256": "2345bc43b8695fc84793ce2254ef2ed08da70abefca234ab414a9e366049632a"
+          "url": "https://github.com/AlonaBot/alonabot-adapter-qq/releases/download/v0.3.2/alonabot-adapter-qq-0.3.2-windows-amd64.tar.gz",
+          "size": 5638326,
+          "sha256": "9b6f9cb6464e982c14a6cb89ae55e0e30dba819c24c11b54f409c4bd7476d766"
         }
       ]
     },
