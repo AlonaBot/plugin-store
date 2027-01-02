@@ -9,15 +9,12 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"regexp"
-	"strings"
 
 	"github.com/AlonaBot/AlonaBot/contracts/manifest"
+	"github.com/AlonaBot/AlonaBot/contracts/release"
 )
 
 const indexVersion = 1
-
-var repositoryName = regexp.MustCompile(`^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$`)
 
 // Index 保存通过校验的组件仓库条目。
 type Index struct {
@@ -60,13 +57,8 @@ func Parse(raw []byte) (*Index, error) {
 		if err := decode(raw, path, &entry); err != nil {
 			return nil, err
 		}
-		if !repositoryName.MatchString(entry.Repo) {
+		if !release.ValidRepository(entry.Repo) {
 			return nil, fmt.Errorf("index.json:%s.repo: expected owner/name", path)
-		}
-		for _, part := range strings.Split(entry.Repo, "/") {
-			if part == "." || part == ".." {
-				return nil, fmt.Errorf("index.json:%s.repo: expected owner/name", path)
-			}
 		}
 		switch entry.Role {
 		case manifest.RolePlugin, manifest.RoleAdapter, manifest.RoleAgent, manifest.RoleWebUI:

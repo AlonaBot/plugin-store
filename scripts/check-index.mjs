@@ -1,6 +1,7 @@
 // 校验 index.json 是否符合 internal/pluginindex 的插件源格式。
 // 用法：node scripts/check-index.mjs [文件路径]，缺省校验仓库根目录的 index.json。
 import { readFileSync } from 'node:fs';
+import { validRepository } from './repository.mjs';
 import { fileURLToPath } from 'node:url';
 
 const indexPath = process.argv[2] ?? fileURLToPath(new URL('../index.json', import.meta.url));
@@ -28,9 +29,6 @@ if (!Array.isArray(document.plugins)) fail('$.plugins', 'expected an array');
 /** 角色与 internal/pluginindex 的四种组件类型一致。 */
 const roles = new Set(['plugin', 'adapter', 'agent', 'webui']);
 
-/** owner/name 形式，与 internal/pluginindex 的 repositoryName 正则逐字相同。 */
-const repositoryName = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-
 const seen = new Map();
 
 document.plugins.forEach((entry, i) => {
@@ -42,8 +40,7 @@ document.plugins.forEach((entry, i) => {
     if (key !== 'repo' && key !== 'role' && key !== 'tags') fail(path, `unexpected field ${JSON.stringify(key)}`);
   }
 
-  if (typeof entry.repo !== 'string' || !repositoryName.test(entry.repo)) fail(`${path}.repo`, 'expected owner/name');
-  if (entry.repo.split('/').some(part => part === '.' || part === '..')) fail(`${path}.repo`, 'expected owner/name');
+  if (!validRepository(entry.repo)) fail(`${path}.repo`, 'expected owner/name');
 
   if (!roles.has(entry.role)) fail(`${path}.role`, `unknown role ${JSON.stringify(entry.role)}`);
 
